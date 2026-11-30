@@ -10,6 +10,7 @@ import { shotsOnTargetSummary, shotsOnTargetDetail } from "./content_shot_reconc
 import { isOwnGoal, shootingAttempts, goalsForTeam } from "./content_goal_events.mjs";
 import { verifiedShotDuplicates } from "./content_shot_duplicates.mjs";
 import { blankStoryBrief } from "./content_story_gate.mjs";
+import { fetchMatchPlayerRows } from "./content_player_rows.mjs";
 import { buildMatchContext, matchContextEvidence } from "./content_match_context.mjs";
 import {
   buildGameStateContext,
@@ -219,7 +220,7 @@ async function selectMatch(client, requestedMatchId) {
 async function fetchMatchDataset(client, match) {
   const queries = await Promise.all([
     client.from("api_match_team_stats").select("*").eq("match_id", match.match_id).limit(500),
-    client.from("api_match_player_stats").select("*").eq("match_id", match.match_id).limit(3000),
+    fetchMatchPlayerRows(client, match.match_id).then((data) => ({ data })),
     client.from("api_match_shots").select("*").eq("match_id", match.match_id).order("minute").limit(500),
     client.from("api_team_assets").select("*").in("team_id", [match.home_team_id, match.away_team_id]),
     client.from("api_match_player_heatmaps").select("*").eq("match_id", match.match_id).limit(100),
