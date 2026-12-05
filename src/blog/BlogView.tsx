@@ -721,6 +721,10 @@ export function BlogView({ onOpenMatch }: BlogViewProps) {
     document.title = `${article.editorial.headline} | כדורדאטה`;
     return () => { document.title = previousTitle; };
   }, [reviewMode, article?.editorial.headline]);
+  useEffect(() => {
+    if (reviewMode || !article) return;
+    window.dispatchEvent(new CustomEvent('arcade:feature',{detail:{label:'Read article',article:article.slug}}));
+  }, [reviewMode, article?.slug]);
   if (!article) return <div className="story-empty">{reviewMode && reviewCandidates === null ? "טוען טיוטות לבדיקה…" : reviewMode ? "אין טיוטות מאושרות לבדיקה מקומית." : "אין עדיין כתבות שעמדו בבדיקות הפרסום."}</div>;
   const { editorial } = article;
   const articleDate = article.kind === "match_review" ? article.match.scheduledAt : article.period.end;

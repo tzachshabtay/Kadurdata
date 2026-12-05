@@ -2626,6 +2626,7 @@ export function App() {
   }
 
   function openMatch(match: Match) {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Open match"}));
     if (match.competition_id !== competitionId || match.season_id !== seasonId) {
       pendingMatchSelection.current = {
         seasonId: match.season_id,
@@ -2646,6 +2647,7 @@ export function App() {
   }
 
   function openPlayer(nextPlayerId: string, targetSeasonId?: string, profileFallback?: SeasonPlayer) {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Open player"}));
     pendingPlayerSelection.current = targetSeasonId ? { seasonId: targetSeasonId, playerId: nextPlayerId } : null;
     setComparisonCohortPlayers(profileFallback ? [profileFallback] : []);
     setComparisonPlayerIds([]);
@@ -2667,12 +2669,14 @@ export function App() {
   }
 
   function openLegionnaire(player: Legionnaire) {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Open legionnaire"}));
     setCompetitionId(player.competition_id);
     setSeasonId(player.season_id);
     openPlayer(player.player_id, player.season_id, player);
   }
 
   function compareTopPlayers(nextPlayers: SeasonPlayer[], nextMetricCode: string) {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Compare players"}));
     const uniquePlayers = [...new Map(nextPlayers.map((player) => [player.player_id, player])).values()].slice(0, 5);
     if (uniquePlayers.length < 2) return;
     const primaryPlayer = uniquePlayers[0];
@@ -2702,6 +2706,7 @@ export function App() {
   }
 
   function openClub(nextClubId: string) {
+    window.dispatchEvent(new CustomEvent("arcade:feature", {detail: "Open club"}));
     setClubId(nextClubId);
     setClubTournamentScope("all");
     navigate("clubs");
