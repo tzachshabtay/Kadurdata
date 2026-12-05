@@ -119,14 +119,93 @@
     return {key:'page', label:script.dataset.page};
   }
 
-  function pageview() {
-    if (document.visibilityState === 'hidden' || document.prerendering) return;
-    markAudience();
-    const page = route();
-    if (!page.label || page.key === previousRoute) return;
-    previousRoute = page.key;
-    send('view', site, page.label, {estimatedCountry});
+  // Periodic cumulative snapshots share a receipt. Closing a tab, retrying a request,
+  // and receiving two snapshots out of order must all produce the same total.
+  const heartbeatMs = 30000;
+  const pending = new Map();
+  const sending = new Set();
+  let segment;
+  let activeAt = null;
+  let timer;
+
+  function queueSegment() {
+    if (!segment || segment.queued === segment.millis) return;
+    segment.queued = segment.millis;
+    const packet = {...segment.packet, visibleMs:segment.millis};
+    pending.set(packet.event, packet);
+    if (pending.size > 32) pending.delete(pending.keys().next().value);
   }
+
+  function sendPending() {
+    for (const [id, packet] of pending) {
+      if (sending.has(packet)) continue;
+      sending.add(packet);
+      post(packet).then(response => {
+        if ((response.ok || (response.status >= 400 && response.status < 500 && response.status !== 429)) &&
+            pending.get(id) === packet) pending.delete(id);
+      }).catch(() => {}).finally(() => sending.delete(packet));
+    }
+  }
+
+  function newSegment(type,label,visit,day) {
+    return {millis:0, queued:-1, packet:{type, subject:site, label, day, event:crypto.randomUUID(),
+      session:visit.id, source:visit.source, screen:screenGroup(), estimatedCountry}};
+  }
+
+  function accrue(now, wall, day) {
+    if (activeAt === null || !segment) return;
+    // A suspended device can wake long after its scheduled checkpoint.
+    const elapsed = Math.max(0, Math.min(now - activeAt, heartbeatMs * 2));
+    activeAt = now;
+    if (segment.packet.day === day) {
+      segment.millis += elapsed;
+      return;
+    }
+    const afterMidnight = Math.min(elapsed, wall - Date.parse(day+'T00:00:00Z'));
+    segment.millis += elapsed - afterMidnight;
+    queueSegment();
+    const {label,session:id,source} = segment.packet;
+    segment = newSegment('time',label,{id,source},day);
+    segment.millis = afterMidnight;
+  }
+
+  function pauseTiming() {
+    clearTimeout(timer);
+    timer = undefined;
+    const wall = Date.now();
+    accrue(Math.round(performance.now()),wall,new Date(wall).toISOString().slice(0,10));
+    activeAt = null;
+    queueSegment();
+    sendPending();
+  }
+
+  function pageview(heartbeat = false) {
+    if (document.visibilityState === 'hidden' || document.prerendering) return pauseTiming();
+    const page = route();
+    if (!page.label) return pauseTiming();
+    const now = Math.round(performance.now());
+    const wall = Date.now();
+    const day = new Date(wall).toISOString().slice(0,10);
+    accrue(now,wall,day);
+    const visit = session();
+    const navigated = page.key !== previousRoute;
+    const changed = navigated || !segment || segment.packet.day !== day || segment.packet.session !== visit.id;
+    if (changed) {
+      queueSegment();
+      segment = newSegment(navigated ? 'view' : 'time',page.label,visit,day);
+      previousRoute = page.key;
+    }
+    activeAt = now;
+    markAudience();
+    if (changed || heartbeat === true) {
+      queueSegment();
+      sendPending();
+    }
+    if (timer === undefined) {
+      timer = setTimeout(() => { timer = undefined; pageview(true); },heartbeatMs);
+    }
+  }
+
   if (['triviagym','kadurdata','kadurdata-insights','pointlesh'].includes(site)) {
     for (const name of ['pushState','replaceState']) {
       const original = history[name];
@@ -164,6 +243,9 @@
     },true);
   }
   document.addEventListener('visibilitychange', pageview);
+  document.addEventListener('freeze', pauseTiming);
+  document.addEventListener('resume', pageview);
+  addEventListener('pagehide', pauseTiming);
   addEventListener('pageshow', event => { if (event.persisted) previousRoute = undefined; pageview(); });
   if (site === 'showcase') {
     const clicked = event => {
