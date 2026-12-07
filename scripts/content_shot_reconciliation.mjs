@@ -6,6 +6,18 @@ import { shootingAttempts } from "./content_goal_events.mjs";
 // never infer them from coordinates or from the aggregate count being short.
 const verifiedGoalLineBlocks = [
   {
+    matchId: "74b6d439-4b19-478b-999e-4c4d2f4e8b1c",
+    sourceCode: "365scores",
+    sourceEventId: "274739271",
+    teamId: "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+    playerId: "bff9e1eb-6d91-469b-a6bd-a874bf77ae2d",
+    minute: 90,
+    findingHe: "ליאל דרעי הציל מקו השער את ההקפצה של אדריאן אוגריסה מול יהונתן עוזר בדקה ה-101, כפי שמתועד ביומן המשחק של וואלה.",
+    sourceUrl: "https://sports.walla.co.il/item/3878630",
+    definitionUrl: "https://www.statsperform.com/opta-event-definitions/",
+    verifiedAt: "2026-12-07",
+  },
+  {
     matchId: "0611476f-b059-444b-9655-84102f8c6432",
     sourceCode: "365scores",
     sourceEventId: "134739299",

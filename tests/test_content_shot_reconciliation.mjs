@@ -18,6 +18,22 @@ const clearance = {
   goal_mouth_y: 48,
 };
 
+test("reconciles Deri's documented stoppage-time clearance of Ugarriza's chip", () => {
+  const blocked = { match_id: "74b6d439-4b19-478b-999e-4c4d2f4e8b1c", source_code: "365scores", source_event_id: "274739271", team_id: "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb", player_id: "bff9e1eb-6d91-469b-a6bd-a874bf77ae2d", minute: 90, event_time: "90 + 11'", outcome: "Blocked", xg: 0.43 };
+  const shots = [blocked, ...["Goal", "Goal", "Saved", "Saved"].map((outcome, index) => ({ ...blocked, source_event_id: `other-${index}`, outcome }))];
+  const before = structuredClone(shots), summary = shotsOnTargetSummary(shots, blocked.team_id);
+  assert.equal(summary.count, 5);
+  assert.equal(summary.goalsAndSaves, 4);
+  assert.equal(summary.goalLineBlocks.length, 1);
+  assert.equal(summary.goalLineBlocks[0].sourceUrl, "https://sports.walla.co.il/item/3878630");
+  assert.deepEqual(shots, before);
+  for (const key of ["match_id", "source_code", "source_event_id", "team_id", "player_id", "minute"]) assert.equal(verifiedGoalLineBlock({ ...blocked, [key]: "changed" }), null, key);
+  assert.equal(shotsOnTargetSummary([blocked], "other-team").count, 0);
+  const reclassified = shotsOnTargetSummary([{ ...blocked, outcome: "Saved" }], blocked.team_id);
+  assert.equal(reclassified.count, 1);
+  assert.equal(reclassified.goalLineBlocks.length, 0);
+});
+
 test("counts the independently documented goal-line clearance without changing its outcome", () => {
   const shots = [clearance, { ...clearance, source_event_id: "goal", outcome: "Goal" }, { ...clearance, source_event_id: "save", outcome: "Saved" }];
   const before = structuredClone(shots);
