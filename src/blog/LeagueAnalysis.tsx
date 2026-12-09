@@ -1,4 +1,4 @@
-import type { LeagueAnalysisArticle, LeagueArticleGraphicSpec } from "../content/types";
+import type { LeagueAnalysisArticle, LeagueComparisonGraphicSpec, LeagueLineupSpec } from "../content/types";
 
 const labels: Record<string,string> = {
   key_passes: "מסירות מפתח",
@@ -8,19 +8,20 @@ const labels: Record<string,string> = {
 const colors: Record<string,string> = { key_passes: "#3dc5b7", total_shots: "#efab55", passes_into_final_third: "#929eea" };
 
 export function LeagueSummaryCard({ article }: { article: LeagueAnalysisArticle }) {
+  const roundReview = article.snapshot?.format === "round_review";
   return <aside className="story-score-card weekly-summary-card league-summary-card" aria-label="חלון ההשוואה">
     <span className="score-card-label">{article.period.competitionNameHe}</span>
-    <strong className="weekly-summary-title">{article.playerComparison ? "המגנים השמאליים בהתקפה ובהגנה" : "תפקידים שונים, אותה ליגה"}</strong>
+    <strong className="weekly-summary-title">{roundReview ? "הסיבוב הראשון" : article.playerComparison ? "המגנים השמאליים בהתקפה ובהגנה" : "תפקידים שונים, אותה ליגה"}</strong>
     <div className="score-card-insight">
       <span><small>משחקים</small><strong>{article.summary.matches}</strong></span>
       <span><small>קבוצות</small><strong>{article.summary.teams}</strong></span>
       <span><small>מחזורים</small><strong>{article.summary.rounds.length}</strong></span>
     </div>
-    <p className="league-summary-note">{article.playerComparison ? "תרומה בהתקפה ובהגנה, בהשוואה לשחקנים באותה עמדה." : article.clubComparison ? "מי מוסר לפני הבעיטה, ומי בועט? התפקידים לפי העמדה הרשומה בכל הופעה." : "השוואה ל־90 דקות שחקן, לפי העמדה הרשומה בכל הופעה."}</p>
+    <p className="league-summary-note">{roundReview ? (article.snapshot?.pending?.length ? "נותרו בסיבוב: " + article.snapshot.pending.map(f => f.home + " מול " + f.away).join(", ") : "כל משחקי הסיבוב הסתיימו.") : article.playerComparison ? "תרומה בהתקפה ובהגנה, בהשוואה לשחקנים באותה עמדה." : article.clubComparison ? "מי מוסר לפני הבעיטה, ומי בועט? התפקידים לפי העמדה הרשומה בכל הופעה." : "השוואה ל־90 דקות שחקן, לפי העמדה הרשומה בכל הופעה."}</p>
   </aside>;
 }
 
-export function LeaguePlayerGraphic({ article, spec }: { article: LeagueAnalysisArticle; spec: LeagueArticleGraphicSpec }) {
+export function LeaguePlayerGraphic({ article, spec }: { article: LeagueAnalysisArticle; spec: LeagueComparisonGraphicSpec }) {
   const comparison = article.playerComparison;
   if (!comparison) return null;
   const players = (spec.playerIds ?? []).map(id => comparison.players.find(p => p.playerId === id)).filter(p => p !== undefined);
@@ -49,7 +50,7 @@ export function LeaguePlayerGraphic({ article, spec }: { article: LeagueAnalysis
   </figure>;
 }
 
-export function LeagueClubGraphic({ article, spec }: { article: LeagueAnalysisArticle; spec: LeagueArticleGraphicSpec }) {
+export function LeagueClubGraphic({ article, spec }: { article: LeagueAnalysisArticle; spec: LeagueComparisonGraphicSpec }) {
   const clubs = (spec.clubs ?? []).map(id => article.clubComparison?.clubs.find(c => c.teamId === id)).filter(c => c !== undefined);
   const rows = clubs.flatMap(c => [{ id: c.teamId, label: c.labelHe, groups: c.groups }, ...(spec.includeRest ? [{ id: `rest:${c.teamId}`, label: "יתר הליגה", groups: c.rest.groups }] : [])]);
   const unit = spec.unit === "team_share" ? "teamShare" : "per90";
@@ -98,7 +99,7 @@ export function LeagueClubGraphic({ article, spec }: { article: LeagueAnalysisAr
   </figure>;
 }
 
-export function LeagueRoleGraphic({ article, spec }: { article: LeagueAnalysisArticle; spec: LeagueArticleGraphicSpec }) {
+export function LeagueRoleGraphic({ article, spec }: { article: LeagueAnalysisArticle; spec: LeagueComparisonGraphicSpec }) {
   const groups = spec.groups.map(id => article.groups.find(g => g.id === id)).filter(g => g !== undefined);
   const panels = spec.layout === "panels" ? spec.metrics.map(m => [m]) : [spec.metrics];
   return <figure className="story-graphic league-role-graphic" aria-label={spec.titleHe}>
@@ -120,6 +121,54 @@ export function LeagueRoleGraphic({ article, spec }: { article: LeagueAnalysisAr
           <div className="league-role-axis" aria-hidden="true"><bdi>0</bdi><bdi>{scale.toFixed(1)}</bdi></div>
         </div>;
       })}
+    </div>
+  </figure>;
+}
+
+
+export function LeagueLineupGraphic({ spec, ratings }: { spec: LeagueLineupSpec; ratings?: LeagueAnalysisArticle["lineupRatings"] }) {
+  let offset = 0;
+  const lines = [1, ...spec.formation.split("-").map(Number)].map(count => {
+    const line = spec.lineup.slice(offset, offset + count);
+    offset += count;
+    return line;
+  });
+  return <figure className="story-graphic round-lineup" aria-label={spec.titleHe}>
+    <figcaption><div><strong>{spec.titleHe}</strong><small>{spec.subtitleHe}</small></div><bdi>{spec.formation}</bdi></figcaption>
+    {ratings && <p className="round-rating-key">ציון 365Scores ממוצע מתוך 10, לפי ההופעות שקיבלו ציון במשחקי הסיבוב שנכללו בכתבה.</p>}
+    <div className="round-pitch" aria-hidden="true">
+      <div className="round-pitch-boxes" />
+      {[...lines].reverse().map((line, i) => <div className="round-pitch-line" key={i}>
+        {line.map(player => (
+          <span className="round-pitch-player" key={player.evidenceId}>
+            {ratings && <bdi className="round-pitch-rating">{ratings[player.evidenceId]?.average?.toFixed(2) ?? "–"}</bdi>}
+            <span className="round-pitch-name">{player.nameHe}</span>
+          </span>
+        ))}
+      </div>)}
+    </div>
+    <div className="round-roster">
+      <table role="table" className="round-roster-table" aria-label={`השחקנים והנימוקים לבחירה · ${spec.titleHe}`}>
+        <thead>
+          <tr>
+            <th scope="col">שחקן וקבוצה</th>
+            <th scope="col">עמדה</th>
+            {ratings && <th scope="col">ציון ממוצע</th>}
+            <th scope="col">למה הוא כאן</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">{spec.lineup.map(p => {
+          const rating = ratings?.[p.evidenceId];
+          return <tr role="row" key={p.evidenceId}>
+            <th scope="row" className="round-roster-player">{p.nameHe}<small>{p.teamHe}</small></th>
+            <td className="round-roster-position">{p.roleHe}</td>
+            {ratings && <td className="round-table-rating">{rating?.average == null ? "ללא ציון" : <>
+              <bdi>{rating.average.toFixed(2)}</bdi><small>{rating.count === 1 ? "הופעה אחת עם ציון" : `${rating.count} הופעות עם ציון`}</small>
+            </>}</td>}
+            <td className="round-roster-reason">{p.reasonHe}</td>
+          </tr>;
+        })}</tbody>
+      </table>
     </div>
   </figure>;
 }

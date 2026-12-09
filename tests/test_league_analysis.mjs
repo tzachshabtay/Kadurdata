@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { prepareLeagueSource, finalizeLeagueArticle, assertLeagueData, assertLeagueCopy, addLeagueClubComparison, LEAGUE_METRICS } from "../scripts/content_league_analysis.mjs";
 import { buildReviewPacket } from "../scripts/content_language_review.mjs";
+import { deriveRoundReview, validateRoundLineups } from "../scripts/content_round_review.mjs";
 import { validateArticle } from "../scripts/validate_content_articles.mjs";
 import { storyEvidenceHash } from "../scripts/content_story_gate.mjs";
 
@@ -117,4 +118,59 @@ test("club graphics require their own evidence, a single rest baseline and nonov
   assert.throws(()=>assertLeagueCopy(source,a),/rest evidence/);
   a=make();a.analysisPlan.graphics[0].groups=["fullbacks","left_back"];
   assert.throws(()=>assertLeagueCopy(source,a),/not overlap/);
+});
+
+test("round summaries count played games, retain pending fixtures and apply point deductions", () => {
+  const game = (round, home, away) => ({ round, home, away, date: "2026-12-06", source: "match report" });
+  const snapshot = {
+    seasonName: "2026/27",
+    clubs: { A: { id: "a", adjustment: -1 }, B: { id: "b" }, C: { id: "c" }, D: { id: "d" } },
+    fixtures: [{ ...game(1, "A", "B"), homeGoals: 2, awayGoals: 1 }],
+    pending: [game(1, "C", "D"), game(2, "A", "C"), game(2, "D", "B"), game(3, "D", "A"), game(3, "B", "C")],
+    records: [],
+  };
+  const result = deriveRoundReview(snapshot);
+  assert.equal(result.summary.matches, 1);
+  assert.equal(result.evidence.find(r => r.id === "a").context.points, 2);
+  assert.equal(result.evidence.find(r => r.id === "c").context.played, 0);
+  assert.throws(() => deriveRoundReview({ ...snapshot, pending: snapshot.pending.slice(1) }), /Incomplete/);
+  assert.throws(() => deriveRoundReview({ ...snapshot, pending: [...snapshot.pending, game(3, "B", "A")] }), /repeated/);
+});
+
+test("a round lineup cannot reuse the same player in the second eleven", () => {
+  const lineup = n => Array.from({ length: 11 }, (_, i) => ({
+    evidenceId: "player-" + n + "-" + i, nameHe: "שחקן " + n + "-" + i, teamHe: "מועדון",
+    roleHe: i === 0 ? "שוער" : "שחקן שדה", reasonHe: "הצטיין בתפקידו.",
+  }));
+  const graphics = [1, 2].map(n => {
+    const rows = lineup(n);
+    return { type: "league_lineup", formation: "4-3-3", titleHe: "ההרכב", subtitleHe: "הבחירות שלנו",
+      placementInsightId: "selection", lineup: rows, evidenceIds: rows.map(r => r.evidenceId) };
+  });
+  const evidence = new Map(graphics.flatMap(g => g.lineup.map(row => [row.evidenceId, { context: { ...row, values: [] } }])));
+  const insights = new Set(["selection"]);
+  assert.doesNotThrow(() => validateRoundLineups(graphics, evidence, insights));
+  graphics[1].lineup[0] = graphics[0].lineup[0];
+  graphics[1].evidenceIds[0] = graphics[0].evidenceIds[0];
+  assert.throws(() => validateRoundLineups(graphics, evidence, insights), /selected twice/);
+});
+
+test("round ratings average each scored appearance once and exclude pending and unrelated fixtures", () => {
+  const games = [
+    [1,"A","B"], [1,"C","D"], [2,"C","A"], [2,"D","B"], [3,"A","D"], [3,"B","C"],
+  ].map(([round, home, away]) => ({ round, home, away, date: `2026-10-0${round}`, source: "fixture", homeGoals: 1, awayGoals: 1 }));
+  const snapshot = {
+    seasonName: "2026/27", clubs: Object.fromEntries(["A","B","C","D"].map(team => [team,{ id: team }])),
+    fixtures: games.slice(0,4), pending: games.slice(4),
+    records: [{ id: "player", playerId: "uuid", nameHe: "A", teamHe: "A", label: "A", fact: "a", sources: ["source"], values: [] }],
+  };
+  const derive = (observations) => deriveRoundReview({ ...snapshot, playerRatings: [{ playerId: "uuid", games: observations }] });
+  const first = { ...games[0], rating: 8.1 };
+  const second = { ...games[2], rating: 6.4 };
+  assert.deepEqual(derive([first, second]).lineupRatings.player, { average: 7.25, count: 2 });
+  assert.deepEqual(derive([]).lineupRatings.player, { average: null, count: 0 });
+  assert.throws(() => derive([first, first]), /duplicate fixture/);
+  assert.throws(() => derive([{ ...games[4], rating: 7 }]), /completed first-round/);
+  assert.throws(() => derive([{ ...games[1], rating: 7 }]), /completed first-round/);
+  assert.throws(() => derive([{ ...first, rating: null }]), /Invalid or unsourced/);
 });

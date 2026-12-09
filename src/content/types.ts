@@ -347,7 +347,7 @@ export type LegionnaireArticleGraphicSpec = {
   playerIds: string[];
 };
 
-export type LeagueArticleGraphicSpec = {
+export type LeagueComparisonGraphicSpec = {
   id: string;
   type: "league_role_comparison" | "league_club_comparison" | "league_player_comparison";
   layout: "grouped" | "panels" | "matrix";
@@ -364,6 +364,20 @@ export type LeagueArticleGraphicSpec = {
   playerIds?: string[];
   highlightPlayerId?: string;
 };
+
+export type LeagueLineupSpec = {
+  id: string;
+  type: "league_lineup";
+  layout: "matrix";
+  titleHe: string;
+  subtitleHe: string;
+  placementInsightId: string;
+  evidenceIds: string[];
+  formation: string;
+  lineup: Array<{ evidenceId: string; roleHe: string; nameHe: string; teamHe: string; reasonHe: string }>;
+};
+
+export type LeagueArticleGraphicSpec = LeagueComparisonGraphicSpec | LeagueLineupSpec;
 
 export type ArticleGraphicSpec = MatchArticleGraphicSpec | LegionnaireArticleGraphicSpec | LeagueArticleGraphicSpec;
 
@@ -607,6 +621,7 @@ export type LegionnaireWeeklyArticle = {
 };
 
 export type LeagueAnalysisArticle = {
+  lineupRatings?: Record<string, { average: number | null; count: number }>;
   schemaVersion: number;
   kind: "league_analysis";
   slug: string;
@@ -619,7 +634,7 @@ export type LeagueAnalysisArticle = {
   generation: ArticleGeneration;
   authorship: ArticleAuthorship;
   period: { start: string; end: string; seasonName: string; competitionNameHe: string };
-  summary: { matches: number; teams: number; rounds: number[]; appearances: number };
+  summary: { matches: number; teams: number; rounds: number[]; appearances?: number };
   groups: Array<{
     id: string;
     labelHe: string;
@@ -629,6 +644,7 @@ export type LeagueAnalysisArticle = {
     uniquePlayers: number;
     metrics: Record<string, { total: number; per90: number; per90OneDecimal: number; coverage: number }>;
   }>;
+  snapshot?: { format?: string; pending?: Array<{ home: string; away: string; date: string }> };
   clubComparison?: {
     teamNames: Record<string, string>;
     clubs: Array<{

@@ -6255,3 +6255,113 @@ html[dir="rtl"] .comparison-slot-options > button[aria-selected="true"] {
   .league-club-note { padding-inline: 14px; }
   .league-club-table th:first-child { min-width: 100px; }
 }
+
+.round-lineup figcaption { justify-content: space-between; align-items: center; gap: 12px; }
+.round-lineup figcaption bdi { color: #7bddbf; font-weight: 700; white-space: nowrap; }
+/* Use editorial type sizes here. The site-wide statistics grid uses 8–10px cells. */
+.round-roster {
+  margin: 0 clamp(8px, 2vw, 24px) 24px;
+  border: 1px solid #40564b;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.round-roster-table { width: 100%; direction: rtl; table-layout: fixed; }
+.round-roster-table th, .round-roster-table td {
+  padding: 15px clamp(10px, 1.55vw, 22px);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: start;
+  vertical-align: middle;
+  text-transform: none;
+  color: #edf4ef;
+  background: transparent;
+  border: 0;
+}
+.round-roster-table thead { background: #2c4036; }
+.round-roster-table thead th { padding-block: 12px; font-size: 14px; font-weight: 650; color: #c9d9cf; }
+.round-roster-table thead th:first-child { width: 23%; }
+.round-roster-table thead th:nth-child(2) { width: 16%; }
+.round-roster-table thead th:nth-child(3):not(:last-child) { width: 17%; }
+.round-roster-table tbody tr { background: #19251f; }
+.round-roster-table tbody tr:nth-child(even) { background: #1e2c24; }
+.round-roster-table tbody tr + tr { border-top: 1px solid #35493d; }
+.round-roster-table tbody tr:hover td { background: transparent; }
+.round-roster-table .round-roster-player { font-size: 18px; font-weight: 750; }
+.round-roster-table small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; font-weight: 450; color: #b8cabf; }
+.round-roster-table .round-roster-position { color: #c4d7cb; }
+.round-table-rating bdi {
+  display: inline-block; padding: 1px 9px; border-radius: 5px;
+  background: #d2f4d7; color: #143a2a; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .round-roster-table, .round-roster-table tbody { display: block; }
+  .round-roster-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .round-roster-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "player rating" "position rating" "reason reason";
+    gap: 3px 12px; padding: 14px;
+  }
+  .round-roster-table tbody th, .round-roster-table tbody td { padding: 0; }
+  .round-roster-player { grid-area: player; }
+  .round-roster-position { grid-area: position; }
+  .round-roster-table .round-roster-position { font-size: 14px; }
+  .round-roster-table .round-table-rating { grid-area: rating; text-align: end; }
+  .round-roster-reason { grid-area: reason; }
+  .round-roster-table .round-roster-reason { margin-top: 8px; }
+}
+
+@media (min-width: 921px) {
+  .story-body:has(.round-lineup) { container-type: inline-size; }
+  .story-body:has(.round-lineup) .story-rail { position: static; }
+  .round-lineup { margin-inline-start: calc(100% - 100cqw); }
+}
+.round-rating-key { margin: 16px 24px 0; color: #ccdbd3; font-size: 14px; line-height: 1.5; }
+.round-pitch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-items: center;
+  gap: 10px;
+  aspect-ratio: 16 / 9;
+  min-height: 390px;
+  margin: clamp(8px, 2vw, 24px);
+  padding: clamp(16px, 3vw, 32px) clamp(4px, 2vw, 22px);
+  border: 2px solid #93b9a5;
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg, #204f40 0 12.5%, #245744 12.5% 25%);
+}
+.round-pitch::before, .round-pitch::after, .round-pitch-boxes::before, .round-pitch-boxes::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.round-pitch::before { inset: 50% 0 auto; border-top: 1px solid #84a995; }
+.round-pitch::after {
+  width: 15%; aspect-ratio: 1; border: 1px solid #84a995; border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+}
+.round-pitch-boxes { position: absolute; inset: 0; pointer-events: none; }
+.round-pitch-boxes::before, .round-pitch-boxes::after { left: 30%; right: 30%; height: 13%; border: 1px solid #84a995; }
+.round-pitch-boxes::before { top: 0; border-top: 0; }
+.round-pitch-boxes::after { bottom: 0; border-bottom: 0; }
+.round-pitch-line {
+  position: relative; z-index: 1;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  justify-items: center; align-items: start; gap: clamp(3px, 1vw, 12px); direction: rtl;
+}
+.round-pitch-player { display: grid; justify-items: center; gap: 4px; min-width: 0; max-width: 100%; text-align: center; }
+.round-pitch-rating {
+  padding: 3px 9px; border-radius: 12px; background: #d2f4d7; color: #113a2a;
+  font-size: clamp(13px, 1.4vw, 17px); font-variant-numeric: tabular-nums; font-weight: 800;
+}
+.round-pitch-name {
+  max-width: 100%; padding: 4px 8px; border-radius: 4px; background: #15392e; color: white;
+  font-size: clamp(13px, 1.4vw, 17px); line-height: 1.25; font-weight: 700; overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .round-rating-key { margin-inline: 12px; }
+  .round-pitch { aspect-ratio: auto; min-height: 420px; padding-inline: 3px; }
+  .round-pitch-name { padding: 3px; }
+}

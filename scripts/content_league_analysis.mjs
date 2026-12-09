@@ -3,6 +3,8 @@ import { buildReviewPacket, hashJson } from "./content_language_review.mjs";
 import { assertStoryGate, STORY_GATE_VERSION } from "./content_story_gate.mjs";
 import { derivePlayerComparison, preparePlayerComparisonInput, playerInputHash, PLAYER_COMPARISON_METRICS } from "./content_league_player_comparison.mjs";
 
+import { validateRoundLineups, verifyRoundSnapshot } from "./content_round_review.mjs";
+
 export const LEAGUE_PIPELINE_VERSION = "league-analysis-v1";
 export const LEAGUE_ROLES = {
   left_back: ["מגני שמאל", ["Left Back"]],
@@ -139,6 +141,7 @@ export function assertLeagueData(article) {
   assert(article.kind === "league_analysis" && article.schemaVersion === 1, "Unsupported league source schema.");
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug), "Invalid league article slug.");
   assert(article.snapshotHash === snapshotHash(article.snapshot), "League snapshot hash changed.");
+  if (article.snapshot.format === "round_review") return verifyRoundSnapshot(article);
   const actual = deriveLeagueData(article.snapshot);
   if (article.clubComparison) {
     const { comparison, evidence } = deriveLeagueClubs(article.snapshot, article.clubComparison.teamNames, article.clubComparison.playerNames);
@@ -196,7 +199,15 @@ export function assertLeagueCopy(source, authored, { draftRequired = false } = {
   }
   assert(plan.graphics?.length >= 2 && plan.graphics.length <= 4, "Select 2–4 league graphics.");
   const groups = new Set(source.groups.map(g=>g.id));
-  for (const g of plan.graphics) {
+  const roundReview = source.snapshot.format === "round_review";
+  if (roundReview) {
+    validateRoundLineups(plan.graphics, evidence, insights);
+    if (source.lineupRatings) {
+      const players = plan.graphics.flatMap(g => g.lineup.map(p => p.evidenceId));
+      assert(Object.keys(source.lineupRatings).length === players.length && players.every(id => Object.hasOwn(source.lineupRatings, id)), "Every selected player needs a rating record.");
+    }
+  }
+  for (const g of roundReview ? [] : plan.graphics) {
     if (g.type === "league_player_comparison") {
       assert(g.layout === "matrix" && g.unit === "per90", "Unsupported player graphic.");
       assert(g.titleHe?.trim() && g.subtitleHe?.trim() && !/\d/.test(g.titleHe + g.subtitleHe) && insights.has(g.placementInsightId), "Invalid player graphic titles/placement.");
@@ -247,12 +258,20 @@ export function finalizeLeagueArticle(source, authored, now = new Date().toISOSt
   assert(authored.schemaVersion === 2 && supportedModels.includes(authored.model) && authored.editorialReview?.model === authored.model && authored.qualityReview?.model === authored.model, "League authoring requires matching recorded GPT-6 Astra or GPT-6.1 Sol roles.");
   const counts = assertLeagueCopy(source,authored,{draftRequired:true});
   assertStoryGate(authored, source.evidence);
-  const checks = [
-    ["story-contract","שאלה, הסבר ומשמעות","הסיפור נבחן לפני הכתיבה ובקריאה עצמאית"],
-    ["league-window","חלון ליגה אחיד",`${source.summary.matches} משחקים באותה ליגה ועונה`],
+  const roundReview = source.snapshot.format === "round_review";
+  const coverageChecks = roundReview ? [
+    ["lineup-selection","שני הרכבים מלאים","לכל שחקן עמדה, קבוצה ונימוק לבחירה"],
+    ...(source.lineupRatings ? [["lineup-ratings","ציוני השחקנים","הממוצעים חושבו מציוני המשחקים, פעם אחת לכל הופעה שקיבלה ציון."]] : []),
+    ["season-results","תוצאות הסיבוב","מאזני הקבוצות חושבו מהמשחקים שהסתיימו"],
+  ] : [
     ["deduplication","ללא הופעות כפולות",`${source.summary.appearances} הופעות ייחודיות`],
     ["metric-coverage","כיסוי מדדים מלא","כל מדד קיים במפורש לכל הופעה שנכללה"],
     ["normalization","השוואה לפי דקות משחק","הסכומים והממוצעים ל־90 דקות חושבו מחדש"],
+  ];
+  const checks = [
+    ["story-contract","שאלה, הסבר ומשמעות","הסיפור נבחן לפני הכתיבה ובקריאה עצמאית"],
+    ["league-window","חלון ליגה אחיד",`${source.summary.matches} משחקים באותה ליגה ועונה`],
+    ...coverageChecks,
     ["analysis-plan","תכנית ניתוח מקושרת","כל הסעיפים מקושרים לתובנות ולראיות"],
     ["graphic-plan","תרשימים תואמים לראיות","הקבוצות והמדדים נבדקו מול המקור"],
     ["editorial-review","עריכה וביקורת עצמאיות",`${counts.sentences} משפטים בנוסח הסופי נבדקו`],
@@ -260,5 +279,5 @@ export function finalizeLeagueArticle(source, authored, now = new Date().toISOSt
     ["numeric-claims","כל המספרים מקושרים לראיות",`${counts.claims} טענות נבדקו`],
   ].map(([id,label,detail])=>({id,label,detail,status:"passed"}));
   const generation = { mode:"codex_skill_candidate", pipelineVersion:LEAGUE_PIPELINE_VERSION, storyGateVersion:STORY_GATE_VERSION, model:authored.model, analystModel:authored.model, writerModel:authored.model, editorModel:authored.editorialReview.model, qualityModel:authored.qualityReview.model };
-  return { ...source, language:"he",status:"draft",publishedAt:null,finalizedAt:now,generation,authorship:authored.authorship,approval:{status:"pending",approvedAt:null,note:null},tags:[{id:"topic:league-analysis",label:"ניתוח ליגה",kind:"topic"},{id:"topic:positions",label:"תפקידים במגרש",kind:"topic"}],aiDisclosure:authored.aiDisclosure,analysisPlan:authored.analysisPlan,editorial:authored.editorial,editorialReview:authored.editorialReview,qualityReview:authored.qualityReview,factCheck:{status:"passed",checkedAt:now,checks,evidenceCount:source.evidence.length,claimCount:counts.claims,sourceViews:["api_matches","api_match_player_stats"]} };
+  return { ...source, language:"he",status:"draft",publishedAt:null,finalizedAt:now,generation,authorship:authored.authorship,approval:{status:"pending",approvedAt:null,note:null},tags:[{id:"topic:league-analysis",label:"ניתוח ליגה",kind:"topic"},roundReview ? {id:"topic:round-review",label:"סיכום הסיבוב",kind:"topic"} : {id:"topic:positions",label:"תפקידים במגרש",kind:"topic"}],aiDisclosure:authored.aiDisclosure,analysisPlan:authored.analysisPlan,editorial:authored.editorial,editorialReview:authored.editorialReview,qualityReview:authored.qualityReview,factCheck:{status:"passed",checkedAt:now,checks,evidenceCount:source.evidence.length,claimCount:counts.claims,sourceViews:roundReview ? ["api_matches","round records", ...(source.lineupRatings ? ["rating_365"] : [])] : ["api_matches","api_match_player_stats"]} };
 }

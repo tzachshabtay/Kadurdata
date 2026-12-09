@@ -58,6 +58,14 @@ function visibleSentenceEntries(editorial, analysisPlan, playerRecaps = [], repo
   (analysisPlan?.graphics ?? []).forEach((graphic, index) => {
     appendSentences(entries, `analysisPlan.graphics.${index}.titleHe`, graphic.titleHe);
     appendSentences(entries, `analysisPlan.graphics.${index}.subtitleHe`, graphic.subtitleHe);
+    if (graphic.type === "league_lineup") {
+      appendSentences(entries, `analysisPlan.graphics.${index}.formation`, graphic.formation);
+      graphic.lineup.forEach((row, playerIndex) => {
+        for (const field of ["roleHe", "nameHe", "teamHe", "reasonHe"]) {
+          appendSentences(entries, `analysisPlan.graphics.${index}.lineup.${playerIndex}.${field}`, row[field]);
+        }
+      });
+    }
   });
   (reportingContext?.presentation === "internal" ? [] : usedReportingSources(editorial, reportingContext)).forEach((source, index) => {
     appendSentences(entries, `reportingSources.${index}.publisher`, source.publisher);

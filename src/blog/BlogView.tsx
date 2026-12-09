@@ -8,7 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { articles } from "../content/articles";
-import { LeagueSummaryCard, LeagueRoleGraphic, LeagueClubGraphic, LeaguePlayerGraphic } from "./LeagueAnalysis";
+import { LeagueSummaryCard, LeagueRoleGraphic, LeagueClubGraphic, LeaguePlayerGraphic, LeagueLineupGraphic } from "./LeagueAnalysis";
 import {
   isMatchReviewArticle,
   type ArticleGraphicSpec,
@@ -24,6 +24,7 @@ import {
 import { renderSeasonHeatmap } from "../lib/seasonHeatmap";
 
 type BlogViewProps = {
+  previewArticle?: ContentArticle;
   onOpenMatch: (article: MatchReviewArticle) => void;
 };
 
@@ -624,7 +625,7 @@ function LegionnaireGraphic({ article, spec }: { article: LegionnaireWeeklyArtic
 }
 
 function PlannedGraphic({ article, spec }: { article: ContentArticle; spec: ArticleGraphicSpec }) {
-  if (article.kind === "league_analysis") return spec.type === "league_role_comparison" ? <LeagueRoleGraphic article={article} spec={spec} /> : spec.type === "league_club_comparison" ? <LeagueClubGraphic article={article} spec={spec} /> : spec.type === "league_player_comparison" ? <LeaguePlayerGraphic article={article} spec={spec} /> : null;
+  if (article.kind === "league_analysis") return spec.type === "league_lineup" ? <LeagueLineupGraphic spec={spec} ratings={article.lineupRatings} /> : spec.type === "league_role_comparison" ? <LeagueRoleGraphic article={article} spec={spec} /> : spec.type === "league_club_comparison" ? <LeagueClubGraphic article={article} spec={spec} /> : spec.type === "league_player_comparison" ? <LeaguePlayerGraphic article={article} spec={spec} /> : null;
   if (article.kind === "legionnaire_weekly") {
     if (spec.type === "legionnaire_workload" || spec.type === "legionnaire_metric" || spec.type === "legionnaire_trend") {
       return <LegionnaireGraphic article={article} spec={spec} />;
@@ -642,7 +643,7 @@ function PlannedGraphic({ article, spec }: { article: ContentArticle; spec: Arti
 function FactCheckPanel({ article }: { article: ContentArticle }) {
   const visibleCheckIds = article.kind === "match_review"
     ? ["score-vs-events", "analysis-plan", "game-state-story", "number-discipline", "graphic-plan", "editorial-review", "numeric-claims"]
-    : article.kind === "league_analysis" ? ["league-window", "metric-coverage", "normalization", "graphic-plan", "editorial-review", "numberless-story", "numeric-claims"]
+    : article.kind === "league_analysis" ? ["league-window", "season-results", "lineup-selection", "lineup-ratings", "metric-coverage", "normalization", "graphic-plan", "editorial-review", "numberless-story", "numeric-claims"]
     : ["weekly-window", "deduplication", "analysis-plan", "sample-discipline", "player-coverage", "player-cards", "editorial-review", "numeric-claims"];
   const visibleChecks = visibleCheckIds
     .map((id) => article.factCheck.checks.find((check) => check.id === id))
@@ -667,14 +668,14 @@ function FactCheckPanel({ article }: { article: ContentArticle }) {
   );
 }
 
-export function BlogView({ onOpenMatch }: BlogViewProps) {
-  const reviewTarget = import.meta.env.DEV
+export function BlogView({ onOpenMatch, previewArticle }: BlogViewProps) {
+  const reviewTarget = previewArticle?.slug ?? (import.meta.env.DEV
     ? new URLSearchParams(window.location.search).get("review")
-    : null;
+    : null);
   const reviewMode = Boolean(reviewTarget);
-  const [reviewCandidates, setReviewCandidates] = useState<ContentArticle[] | null>(reviewMode ? null : []);
+  const [reviewCandidates, setReviewCandidates] = useState<ContentArticle[] | null>(previewArticle ? [previewArticle] : reviewMode ? null : []);
   useEffect(() => {
-    if (!reviewMode) return;
+    if (!reviewMode || previewArticle) return;
     const controller = new AbortController();
     fetch("/__content-review", { cache: "no-store", signal: controller.signal })
       .then((response) => {
@@ -699,14 +700,19 @@ export function BlogView({ onOpenMatch }: BlogViewProps) {
         setReviewCandidates([]);
       });
     return () => controller.abort();
-  }, [reviewMode]);
+  }, [reviewMode, previewArticle]);
   const reviewArticles = reviewCandidates ?? [];
   const articleSource = reviewTarget === "all"
     ? reviewArticles
     : reviewTarget
       ? reviewArticles.filter((item) => item.slug === reviewTarget)
       : articles;
-  const [selectedSlug, setSelectedSlug] = useState(articleSource[0]?.slug ?? "");
+  const [selectedSlug, setSelectedSlug] = useState(() => {
+    const linkedSlug = !reviewMode && typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("article")
+      : null;
+    return linkedSlug ?? articleSource[0]?.slug ?? "";
+  });
   const [activeTagId, setActiveTagId] = useState("");
   const filteredArticles = activeTagId
     ? articleSource.filter((item) => item.tags?.some((tag) => tag.id === activeTagId))
@@ -723,6 +729,9 @@ export function BlogView({ onOpenMatch }: BlogViewProps) {
   }, [reviewMode, article?.editorial.headline]);
   useEffect(() => {
     if (reviewMode || !article) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("article", article.slug);
+    window.history.replaceState(window.history.state, "", url);
     window.dispatchEvent(new CustomEvent('arcade:feature',{detail:{label:'Read article',article:article.slug}}));
   }, [reviewMode, article?.slug]);
   if (!article) return <div className="story-empty">{reviewMode && reviewCandidates === null ? "טוען טיוטות לבדיקה…" : reviewMode ? "אין טיוטות מאושרות לבדיקה מקומית." : "אין עדיין כתבות שעמדו בבדיקות הפרסום."}</div>;
@@ -785,7 +794,7 @@ export function BlogView({ onOpenMatch }: BlogViewProps) {
 
       <div className="story-trust-strip">
         <span><CheckCircle2 size={16} aria-hidden="true" /> {article.factCheck.checks.length} בדיקות עובדתיות עברו</span>
-        <span><Database size={16} aria-hidden="true" /> 365Scores דרך מאגר כדורדאטה</span>
+        <span><Database size={16} aria-hidden="true" /> {article.kind === "league_analysis" && article.snapshot?.format === "round_review" ? "נתוני כדורדאטה ותוצאות הליגה" : "365Scores דרך מאגר כדורדאטה"}</span>
         {isMatchReviewArticle(article) && <button type="button" onClick={() => onOpenMatch(article)}>לכל נתוני המשחק <ArrowLeft size={15} aria-hidden="true" /></button>}
       </div>
 
@@ -807,7 +816,7 @@ export function BlogView({ onOpenMatch }: BlogViewProps) {
                 <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph.text}>{paragraph.text}</p>)}
               </section>
-              {graphicsBySection[index].map((graphic) => <PlannedGraphic article={article} key={`${graphic.type}:${graphic.placementInsightId}`} spec={graphic} />)}
+              {graphicsBySection[index].map((graphic) => <PlannedGraphic article={article} key={graphic.type === "league_lineup" ? graphic.id : `${graphic.type}:${graphic.placementInsightId}`} spec={graphic} />)}
             </div>
           ))}
 

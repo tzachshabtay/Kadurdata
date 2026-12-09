@@ -686,6 +686,9 @@ function writeDeepLinkState(state: DeepLinkState) {
   };
 
   setString("lang", state.language ?? "");
+  if (state.view === "blog") {
+    setString("article", new URLSearchParams(window.location.search).get("article") ?? "");
+  }
   if (import.meta.env.DEV) {
     setString("review", new URLSearchParams(window.location.search).get("review") ?? "");
   }
