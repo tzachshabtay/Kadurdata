@@ -4,6 +4,20 @@ import { checkDrawings, prepareDrawing } from "../scripts/content_drawings.mjs";
 import { renderDrawing } from "../src/blog/StoryDrawing.mjs";
 import { buildReviewPacket, visibleSentenceEntries } from "../scripts/content_language_review.mjs";
 import { postprocessVisibleCopy } from "../scripts/postprocess_content_article.mjs";
+import { readFileSync } from "node:fs";
+import { validateReader } from "../scripts/content_reader.mjs";
+
+test("the published match retains both reviewed drawings without internal reporting", () => {
+  const file = "juventus-at-hapoel-be-er-sheva-2026-12-10.json";
+  const json = readFileSync(new URL("../src/content/reader/" + file, import.meta.url), "utf8");
+  assert.doesNotMatch(json, /reportingContext|sentenceReviews|context\.reporting|evidenceIds|\/root\//);
+  const article = JSON.parse(json);
+  validateReader(article, file);
+  assert.deepEqual(article.analysisPlan.graphics.map(g => g.id), ["finishing-chances", "strikers"]);
+  assert.equal(article.playerRecaps.length, 32);
+  article.analysisPlan.graphics[0].drawing.marks.pop();
+  assert.throws(() => validateReader(article, file), /changed after export/);
+});
 
 function setup(){
   const data = {kind:"match_review", shots:[{eventId:"s", xg:0.12}],analysisPlan:{graphics:[]},

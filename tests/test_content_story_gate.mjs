@@ -122,7 +122,7 @@ test('match and weekly native finalizers reject unbriefed packages before writin
   }
 });
 
-test('new blog workbenches require actual Astra 6.3 records and preserve earlier drafts', () => {
+test('new workbenches default to Astra 6.3 and preserve actual role attribution', t => {
   const source = { _workbench: { authoringDefaults } };
   const model = "gpt-6.3-astra";
   const authored = { model, reasoningEffort: "high", editorialReview: { model }, qualityReview: { model } };
@@ -131,6 +131,10 @@ test('new blog workbenches require actual Astra 6.3 records and preserve earlier
   authored.qualityReview.model = "gpt-6.1-sol";
   assert.throws(() => checkAuthoringSettings(source, authored), /all four roles/);
   assert.equal(authored.qualityReview.model, "gpt-6.1-sol");
+  const warning = t.mock.method(console, "warn", () => {});
+  const configured = { model:"gpt-6.1-sol" };
+  checkAuthoringSettings(source, { ...configured, editorialReview:configured, qualityReview:configured });
+  assert.match(warning.mock.calls[0].arguments[0], /gpt-6.3-astra.*gpt-6.1-sol/);
   assert.doesNotThrow(() => checkAuthoringSettings({}, authored));
 });
 

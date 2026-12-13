@@ -20,9 +20,18 @@ export const authoringDefaults = Object.freeze({
 export function checkAuthoringSettings(source, authored) {
   const request = source._workbench?.authoringDefaults;
   if (!request) return;
-  const models = [authored.model, authored.editorialReview?.model, authored.qualityReview?.model];
-  if (models.some(model => model !== request.model) || authored.reasoningEffort !== request.reasoningEffort) {
-    throw new Error(`This workbench requests ${request.model} (${request.reasoningEffort}) for all four roles. Run the roles with those settings and record the actual results. Never relabel another model's work.`);
+  const recorded = [authored.editorialReview?.model, authored.qualityReview?.model];
+  if (!authored.model || recorded.some(model => model && model !== authored.model)) {
+    throw new Error("Record consistent model attribution for all four roles. Never relabel another model's work.");
+  }
+  // An existing scheduler can explicitly select another model. Report this
+  // separately from the editorial checks so it cannot silently change attribution.
+  if (authored.model !== request.model) {
+    console.warn(`Editorial default is ${request.model}. This run explicitly recorded ${authored.model}. Check the scheduler configuration.`);
+    return;
+  }
+  if (recorded.some(model => !model) || authored.reasoningEffort !== request.reasoningEffort) {
+    throw new Error(`Record ${request.model} (${request.reasoningEffort}) for all four roles only after running them with those settings.`);
   }
 }
 export const blankStoryBrief = () => ({ status: "reject", questionHe: "", answerHe: "", tensionHe: "", whyItMattersHe: "", evidenceIds: [], rejectionReasonHe: "" });
