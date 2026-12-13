@@ -1,0 +1,1375 @@
+{
+  "slug": "juventus-at-hapoel-be-er-sheva-2026-12-10",
+  "kind": "match_review",
+  "language": "he",
+  "status": "published",
+  "publishedAt": "2026-12-13T15:41:13.539Z",
+  "aiDisclosure": "גילוי נאות: הכתבה נוצרה בעזרת בינה מלאכותית על בסיס נתוני כדורדאטה. הנתונים והטענות המספריות עברו בדיקות אוטומטיות לפני הפרסום.",
+  "match": {
+    "matchId": "c6766b4b-ed88-4380-bea1-793abfdbacba",
+    "seasonId": "894ffce3-5259-4455-a41a-fd05278b9a25",
+    "roundId": "8d47192d-7505-47ed-88ae-962f20dad5df",
+    "competitionId": "ef83ec49-dae8-4598-873f-0f3793be157a",
+    "competitionNameHe": "Europa League",
+    "scheduledAt": "2026-12-10T17:45:00+00:00",
+    "roundNumber": 6
+  },
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-12-13T15:41:13.539Z"
+  },
+  "generation": {
+    "pipelineVersion": "match-review-v23",
+    "mode": "codex_skill",
+    "model": "gpt-6.3-astra",
+    "reasoningEffort": "high"
+  },
+  "authorship": {
+    "analystAgentId": "2b86c23b1a0bf942f28f3ec9d38f50555fe48cfabf603b836f2df7fc6ef2aff0",
+    "writerAgentId": "e102915e88acdaf4a9121949c9531e814700086eed8c36c158c55952f039d9f0",
+    "editorAgentId": "fbed328f2a1886bc95be1acb0828f70448aa8757b72fef948505774d9ce9d428",
+    "reviewerAgentId": "9fb516409c0b18a7ea3569454318b23ec99d9dbf9dd7caab000d5e217d5d07db"
+  },
+  "editorialReview": {
+    "mode": "codex_skill_editor",
+    "status": "passed",
+    "finalHash": "e0fbcb71d8ee7498da45106e0ae1a80ef5171f7f6221bb51967a132b4c6ad19f"
+  },
+  "qualityReview": {
+    "mode": "codex_skill_quality_gate",
+    "status": "passed",
+    "checks": {
+      "naturalHebrew": true,
+      "footballHebrew": true,
+      "numericClarity": true,
+      "cohesiveNarrative": true,
+      "storyValue": true,
+      "numberDiscipline": true,
+      "highVolumeComparisonsOnly": true,
+      "evidenceFaithfulness": true,
+      "gameStateContext": true,
+      "graphicRelevance": true,
+      "explanatoryDepth": true,
+      "playerRoleAttribution": true,
+      "historicalAuditComplete": true
+    },
+    "issues": [],
+    "reviewedHash": "e0fbcb71d8ee7498da45106e0ae1a80ef5171f7f6221bb51967a132b4c6ad19f"
+  },
+  "tags": [
+    {
+      "id": "team:7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "label": "הפועל באר שבע",
+      "kind": "team"
+    },
+    {
+      "id": "team:74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "label": "יובנטוס",
+      "kind": "team"
+    },
+    {
+      "id": "player:12e4f835-5733-4177-ae46-f4560db90fd3",
+      "label": "רנדל קולו מואני",
+      "kind": "player"
+    },
+    {
+      "id": "player:4d8cdeb4-2b29-47f4-8c09-347b04d49f1f",
+      "label": "ניקולאס גונזאלס",
+      "kind": "player"
+    },
+    {
+      "id": "player:547e3e1c-daca-42de-8834-a75f2d47877e",
+      "label": "ג'ף אקהטור",
+      "kind": "player"
+    },
+    {
+      "id": "player:93e2fa8c-7ca4-4a2f-a451-ce1186382c39",
+      "label": "נטו",
+      "kind": "player"
+    },
+    {
+      "id": "player:c1e37c73-3f04-4903-8b02-3658a6e6165b",
+      "label": "זקי צ'ליק",
+      "kind": "player"
+    },
+    {
+      "id": "player:00dbeeda-07a1-4531-b1e0-616934edbedd",
+      "label": "מיגל ויטור",
+      "kind": "player"
+    },
+    {
+      "id": "player:13f12de2-18ed-4838-ae91-42c41087dce9",
+      "label": "ז'ואאו ויקטור",
+      "kind": "player"
+    },
+    {
+      "id": "player:15894d53-7c81-444a-9d6a-50323cb3d90d",
+      "label": "ג'בון איסט",
+      "kind": "player"
+    },
+    {
+      "id": "player:5291cd18-c526-4295-8439-601105895513",
+      "label": "זאהי אחמד",
+      "kind": "player"
+    },
+    {
+      "id": "player:6e3cc6d6-4f4e-4db2-a9b3-cf3b64489f09",
+      "label": "אליאל פרץ",
+      "kind": "player"
+    },
+    {
+      "id": "player:78e7504f-0174-4e3b-947f-f3c5ffa4b2c0",
+      "label": "ניב יהושע",
+      "kind": "player"
+    },
+    {
+      "id": "player:a3402742-2e17-4a58-98ad-12efeaf77070",
+      "label": "גיא מזרחי",
+      "kind": "player"
+    },
+    {
+      "id": "player:af265194-72fe-424f-9476-dcef1229b67b",
+      "label": "איגור זלטאנוביץ",
+      "kind": "player"
+    },
+    {
+      "id": "player:d413b0ed-f2ae-48d9-9157-9c41e7d6ea64",
+      "label": "עידן נחמיאס",
+      "kind": "player"
+    },
+    {
+      "id": "player:d8b37462-1e8f-45c2-b055-e97421dd14b9",
+      "label": "מרקו וולף",
+      "kind": "player"
+    },
+    {
+      "id": "player:eec1ed54-aceb-4d9b-88f1-042fc2c082de",
+      "label": "פדרו אמאדור",
+      "kind": "player"
+    },
+    {
+      "id": "topic:match-summary",
+      "label": "סיכום משחק",
+      "kind": "topic"
+    }
+  ],
+  "editorial": {
+    "headline": "ההחמצה שחסרה לבאר שבע",
+    "dek": "לפני המשחק מול יובנטוס הדגיש רן קוז'וך באסיפות של הפועל באר שבע כמה חשוב לנצל מצבים. ג'ף אקהטור לבדו ניסה לכבוש ממרכז הרחבה ארבע פעמים, בדיוק כמו באר שבע כולה. מי קיבל שם כדור לרגל?",
+    "conclusion": "אפשר להצטער על ההחמצה של ויטור. לזלטאנוביץ ולאיסט לא הייתה אפילו החמצה להצטער עליה. בשביל להחמיץ כמו אקהטור צריך קודם לקבל כדור כזה.",
+    "sections": [
+      {
+        "heading": "ויטור חופשי ברחבה",
+        "insightIds": [
+          "chance_creation_mechanism"
+        ],
+        "paragraphs": [
+          {
+            "text": "הקרן עלתה לרחבה ומיגל ויטור נשאר חופשי. באר שבע כבר פיגרה בשני שערים, אבל עוד לא עברה חצי שעה. ויטור נגח מעל המשקוף."
+          },
+          {
+            "text": "זאת הייתה ההזדמנות הכי טובה של באר שבע כל הערב. לפי מדד השערים הצפויים, לג'ף אקהטור היה סיכוי טוב יותר לכבוש בכל אחת מארבע הבעיטות שלו."
+          },
+          {
+            "text": "קחו את השער השני שלו. זקי צ'ליק נכנס לרחבה מימין והעביר כדור רוחב, ואקהטור בעט בימין לרשת. גם בשער הראשון וגם בשתי ההחמצות שלו פגש אקהטור את הכדור ברגל ימין, תמיד במרכז הרחבה."
+          },
+          {
+            "text": "באר שבע איימה מאותו אזור רק בנגיחות. אחרי ויטור נגחו משם ניב יהושע, עידן נחמיאס וזאהי אחמד. רק אחמד שייך לחוליית ההתקפה. נחמיאס, הבלם, היה היחיד בבאר שבע שניסה לכבוש יותר מפעם אחת, ובפעם השנייה כבר בעט מחוץ לרחבה ונבלם."
+          },
+          {
+            "text": "ביובנטוס שחקני ההתקפה היו אחראים ל־12 מתוך 13 הניסיונות ממרכז הרחבה. ומי איים משם על השער עוד יותר מאקהטור? רנדל קולו מואני, החלוץ שלצדו, שניסה לכבוש משם חמש פעמים."
+          }
+        ]
+      },
+      {
+        "heading": "קולו מואני כיוון לשער ומצא את אקהטור",
+        "insightIds": [
+          "decisive_window_mechanism"
+        ],
+        "paragraphs": [
+          {
+            "text": "את הבישול שלו רשם קולו מואני כבר בדקה הראשונה, כשבכלל ניסה להבקיע. הוא בעט לשער אחרי כדור נייח, וג'ף אקהטור שלח רגל ימין והסיט את הכדור לרשת של מרקו וולף."
+          },
+          {
+            "text": "את השער השני של יובנטוס באר שבע כמעט בישלה בעצמה. בדקה השביעית ניצל ניקולאס גונזאלס חוסר תיאום בין אליאל פרץ למיגל ויטור, חטף את הכדור והקפיץ מעל וולף."
+          },
+          {
+            "text": "קל לזכור את הטעות של פרץ וויטור. אבל מי שחזר והטריד את ההגנה של באר שבע היה דווקא החלוץ שעוד לא כבש. עד סוף רבע השעה הראשונה הספיק קולו מואני לנגוח, לבעוט פעמיים בימין ופעם בשמאל, הכל ממרכז הרחבה. וולף הדף את הבעיטה בשמאל."
+          },
+          {
+            "text": "בפעם הבאה שקולו מואני בעט, בדקה ה־32, הוא כבר הכניע את וולף. הפעם אקהטור בישל לו, ובמחצית השנייה בישל לו שוב."
+          }
+        ]
+      },
+      {
+        "heading": "נגיעה אחת יותר",
+        "insightIds": [
+          "progression_without_quality"
+        ],
+        "paragraphs": [
+          {
+            "text": "בבאר שבע המגנים גיא מזרחי ופדרו אמאדור מסרו יחד מחצית ממסירות המפתח של הקבוצה. את הבלמים ויטור ונחמיאס כבר פגשנו ברחבה של יובנטוס. ואיפה היה החלוץ איגור זלטאנוביץ?"
+          },
+          {
+            "text": "זלטאנוביץ נגע בכדור 14 פעמים עד שהוחלף בדקה ה־60. ג'בון איסט נכנס במקומו ונגע בו עוד 11 פעמים. בכל המשחק נגע אקהטור בכדור רק פעם אחת יותר משניהם יחד. הוא כבש צמד ובישל פעמיים. הם לא בעטו אפילו פעם אחת."
+          },
+          {
+            "text": "בדקה ה־82, כשיובנטוס כבר הובילה בחמישה שערים, וולף מנע מאקהטור שלושער. דווקא הבעיטה הזאת, האחרונה של אקהטור, הייתה ההזדמנות הכי טובה שלו במשחק. היא לבדה הייתה שווה 0.45 שערים צפויים. כל תשעת הניסיונות של באר שבע הסתכמו ב־0.42."
+          },
+          {
+            "text": "בדקה ה־87 השאיר זאהי אחמד כדור בעקב לז'ואאו ויקטור. המחליף בעט מצד שמאל לרשת. זאת הייתה הבעיטה היחידה של באר שבע למסגרת."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "text": "אפילו ההזדמנות הטובה ביותר של באר שבע, הנגיחה של ויטור, הייתה קשה יותר מכל אחת מהבעיטות של אקהטור."
+      },
+      {
+        "text": "קולו מואני בעט לשער ואקהטור הסיט פנימה. בהמשך אקהטור בישל לקולו מואני את שני שעריו."
+      },
+      {
+        "text": "זלטאנוביץ לא בעט לשער, וגם איסט שהחליף אותו לא הגיע לבעיטה."
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "הפועל באר שבע",
+      "score": 1,
+      "color": "#FF0000",
+      "logoUrl": "https://imagecache.365scores.com/image/upload/f_png,w_128,h_128,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v3/Competitors/579",
+      "stats": {
+        "team_total_shots": 9,
+        "team_expected_goals": 0.42,
+        "team_big_chances_created": 0
+      }
+    },
+    "away": {
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "יובנטוס",
+      "score": 5,
+      "color": "#FFFFFF",
+      "logoUrl": "https://imagecache.365scores.com/image/upload/f_png,w_128,h_128,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v33/Competitors/226",
+      "stats": {
+        "team_total_shots": 24,
+        "team_expected_goals": 3.83,
+        "team_big_chances_created": 8
+      }
+    }
+  },
+  "players": [
+    {
+      "playerId": "12e4f835-5733-4177-ae46-f4560db90fd3",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Randal Kolo Muani",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 9.6
+      }
+    },
+    {
+      "playerId": "334e105e-203b-41b1-b12b-b5052670a2b7",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "אנדראה קמביאסו",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 76,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "42076d50-3895-4780-8426-2816ef551d66",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Filippo Pagnucco",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 14,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "44984f65-6544-4a7c-95cc-3304a2ff2780",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Bremer",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 62,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7
+      }
+    },
+    {
+      "playerId": "4d8cdeb4-2b29-47f4-8c09-347b04d49f1f",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "ניקולאס גונזאלס",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 62,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.6
+      }
+    },
+    {
+      "playerId": "4fa8a060-4ee2-4456-88d6-eeca5657780b",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Pape Sarr",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.5
+      }
+    },
+    {
+      "playerId": "547e3e1c-daca-42de-8834-a75f2d47877e",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Jeff Ekhator",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 85,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 10
+      }
+    },
+    {
+      "playerId": "63b3c946-57c7-41be-be39-7e650639cd90",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "חואן לוסומי",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "6d69b184-8d33-4719-85aa-327f5a4c733b",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Douglas Luiz",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 8.3
+      }
+    },
+    {
+      "playerId": "8e63c380-59db-4e3a-a58f-122ddff3d8f7",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "פדריקו גאטי",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "93e2fa8c-7ca4-4a2f-a451-ce1186382c39",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Neto",
+      "roleGroup": "Goalkeeper",
+      "positionName": "Goalkeeper",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "ab64fb04-4eae-418a-ab6d-df383198dc82",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Jeremie Boga",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 28,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.6
+      }
+    },
+    {
+      "playerId": "ae6c3edb-5c2f-4dc6-b7b0-60e7534290bd",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Lloyd Kelly",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 28,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "b8ed715f-df9a-4189-b587-78a820a48e19",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Stefano Turco",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 15,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "c1e37c73-3f04-4903-8b02-3658a6e6165b",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Zeki Celik",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 75,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.9
+      }
+    },
+    {
+      "playerId": "efc33c7c-9207-44f5-b983-13fd413a091b",
+      "teamId": "74c6531c-0ee7-4913-9b57-cc9c12a6e075",
+      "nameHe": "Francisco Conceição",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 5,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "00dbeeda-07a1-4531-b1e0-616934edbedd",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "מיגל ויטור",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 59,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.8
+      }
+    },
+    {
+      "playerId": "13f12de2-18ed-4838-ae91-42c41087dce9",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "ז'ואאו ויקטור",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 10,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "15894d53-7c81-444a-9d6a-50323cb3d90d",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "ג'בון איסט",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 31,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 5.6
+      }
+    },
+    {
+      "playerId": "35118fc3-fbe3-40af-9053-71062b405d10",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "ג'יבריל דיופ",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 31,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.3
+      }
+    },
+    {
+      "playerId": "4ba78ed8-5503-4961-a66f-0c9c48169342",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "מתן בלטקסה",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 31,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "5291cd18-c526-4295-8439-601105895513",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "זאהי אחמד",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.1
+      }
+    },
+    {
+      "playerId": "580d0c69-0b0c-4ad8-8cde-d3a90bd0b95a",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "יונס מלדה",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 45,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 5.6
+      }
+    },
+    {
+      "playerId": "6e3cc6d6-4f4e-4db2-a9b3-cf3b64489f09",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "אליאל פרץ",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 45,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5
+      }
+    },
+    {
+      "playerId": "78e7504f-0174-4e3b-947f-f3c5ffa4b2c0",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "ניב יהושע",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.4
+      }
+    },
+    {
+      "playerId": "a3402742-2e17-4a58-98ad-12efeaf77070",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "גיא מזרחי",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "af265194-72fe-424f-9476-dcef1229b67b",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "איגור זלטאנוביץ",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 59,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.1
+      }
+    },
+    {
+      "playerId": "d080d642-e45f-49f1-b067-f671c16d1dd1",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "מוחמד אבו רומי",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 80,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "d413b0ed-f2ae-48d9-9157-9c41e7d6ea64",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "עידן נחמיאס",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.8
+      }
+    },
+    {
+      "playerId": "d7e43347-aff0-4882-b0ca-5e481b36b49e",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "פורסון אמנקווה",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "d8b37462-1e8f-45c2-b055-e97421dd14b9",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "מרקו וולף",
+      "roleGroup": "Goalkeeper",
+      "positionName": "Goalkeeper",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.6
+      }
+    },
+    {
+      "playerId": "eec1ed54-aceb-4d9b-88f1-042fc2c082de",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "פדרו אמאדור",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 59,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.4
+      }
+    }
+  ],
+  "playerRecaps": [
+    {
+      "playerId": "12e4f835-5733-4177-ae46-f4560db90fd3",
+      "nameHe": "רנדל קולו מואני",
+      "text": "כבש צמד ובישל שער נוסף, ועוד הספיק להחמיץ שני מצבים גדולים."
+    },
+    {
+      "playerId": "334e105e-203b-41b1-b12b-b5052670a2b7",
+      "nameHe": "אנדראה קמביאסו",
+      "text": "שתיים מחמש ההגבהות שלו מצאו שחקן של יובנטוס."
+    },
+    {
+      "playerId": "42076d50-3895-4780-8426-2816ef551d66",
+      "nameHe": "פיליפו פאניוקו",
+      "text": "ב־14 דקות על המגרש דייק בכל חמש המסירות שלו."
+    },
+    {
+      "playerId": "44984f65-6544-4a7c-95cc-3304a2ff2780",
+      "nameHe": "ברמר",
+      "text": "הרחיק שבעה כדורים וניצח בשלושה מארבעת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "4d8cdeb4-2b29-47f4-8c09-347b04d49f1f",
+      "nameHe": "ניקולאס גונזאלס",
+      "text": "רק בעיטה אחת שלו משלוש הלכה למסגרת, והיא גם נכנסה."
+    },
+    {
+      "playerId": "4fa8a060-4ee2-4456-88d6-eeca5657780b",
+      "nameHe": "פאפ מטאר סאר",
+      "text": "ניצח בחמישה מששת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "547e3e1c-daca-42de-8834-a75f2d47877e",
+      "nameHe": "ג'ף אקהטור",
+      "text": "נגע בכדור רק 26 פעמים והספיק לכבוש צמד ולבשל עוד שני שערים."
+    },
+    {
+      "playerId": "63b3c946-57c7-41be-be39-7e650639cd90",
+      "nameHe": "ג'ון לוקומי",
+      "text": "דייק בחמישה משבעת הכדורים הארוכים ששלח."
+    },
+    {
+      "playerId": "6d69b184-8d33-4719-85aa-327f5a4c733b",
+      "nameHe": "דוגלאס לואיז",
+      "text": "חילץ תשעה כדורים ומסר שש מסירות מפתח."
+    },
+    {
+      "playerId": "8e63c380-59db-4e3a-a58f-122ddff3d8f7",
+      "nameHe": "פדריקו גאטי",
+      "text": "חילץ שישה כדורים וגם נגח למסגרת."
+    },
+    {
+      "playerId": "93e2fa8c-7ca4-4a2f-a451-ce1186382c39",
+      "nameHe": "נטו",
+      "text": "דייק ב־14 מתוך 21 מסירות ארוכות."
+    },
+    {
+      "playerId": "ab64fb04-4eae-418a-ab6d-df383198dc82",
+      "nameHe": "ז'רמי בוגה",
+      "text": "עלה מהספסל וב־28 דקות בעט שלוש פעמים לשער."
+    },
+    {
+      "playerId": "ae6c3edb-5c2f-4dc6-b7b0-60e7534290bd",
+      "nameHe": "לויד קלי",
+      "text": "בפחות מחצי שעה על המגרש חילץ שישה כדורים."
+    },
+    {
+      "playerId": "b8ed715f-df9a-4189-b587-78a820a48e19",
+      "nameHe": "סטפנו טורקו",
+      "text": "ברבע השעה ששיחק ניצח במאבק היחיד שלו על הקרקע."
+    },
+    {
+      "playerId": "c1e37c73-3f04-4903-8b02-3658a6e6165b",
+      "nameHe": "זקי צ'ליק",
+      "text": "בישל שער וניצח בכל ארבעת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "efc33c7c-9207-44f5-b983-13fd413a091b",
+      "nameHe": "פרנסיסקו קונססאו",
+      "text": "נגע בכדור שלוש פעמים והספיק לבעוט למסגרת."
+    },
+    {
+      "playerId": "00dbeeda-07a1-4531-b1e0-616934edbedd",
+      "nameHe": "מיגל ויטור",
+      "text": "בניסיון היחיד שלו לכבוש נגח מעל המשקוף אחרי קרן."
+    },
+    {
+      "playerId": "13f12de2-18ed-4838-ae91-42c41087dce9",
+      "nameHe": "ז'ואאו ויקטור",
+      "text": "ארבע נגיעות בכדור הספיקו לו כדי לכבוש בבעיטה היחידה שלו."
+    },
+    {
+      "playerId": "15894d53-7c81-444a-9d6a-50323cb3d90d",
+      "nameHe": "ג'בון איסט",
+      "text": "לא הצליח לעבור שחקן בשלושה ניסיונות ולא הגיע לבעיטה."
+    },
+    {
+      "playerId": "35118fc3-fbe3-40af-9053-71062b405d10",
+      "nameHe": "ג'יבריל דיופ",
+      "text": "עלה מהספסל וניצח בשניים משלושת המאבקים שלו באוויר."
+    },
+    {
+      "playerId": "4ba78ed8-5503-4961-a66f-0c9c48169342",
+      "nameHe": "מתן בלטקסה",
+      "text": "ב־31 דקות מסר שלושה כדורים לשליש האחרון."
+    },
+    {
+      "playerId": "5291cd18-c526-4295-8439-601105895513",
+      "nameHe": "זאהי אחמד",
+      "text": "מסר שתי מסירות מפתח ובישל בעקב את השער של באר שבע."
+    },
+    {
+      "playerId": "580d0c69-0b0c-4ad8-8cde-d3a90bd0b95a",
+      "nameHe": "יונס מלדה",
+      "text": "שיחק מחצית ובבעיטה היחידה שלו החטיא את המסגרת."
+    },
+    {
+      "playerId": "6e3cc6d6-4f4e-4db2-a9b3-cf3b64489f09",
+      "nameHe": "אליאל פרץ",
+      "text": "טעות שלו הובילה לשער של יובנטוס, והוא ניצח רק באחד מחמשת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "78e7504f-0174-4e3b-947f-f3c5ffa4b2c0",
+      "nameHe": "ניב יהושע",
+      "text": "דייק ב־53 מתוך 54 מסירות, אבל לא מסר אפילו פעם אחת לשליש האחרון."
+    },
+    {
+      "playerId": "a3402742-2e17-4a58-98ad-12efeaf77070",
+      "nameHe": "גיא מזרחי",
+      "text": "מסר שתי מסירות מפתח, אבל גם איבד את הכדור 22 פעמים."
+    },
+    {
+      "playerId": "af265194-72fe-424f-9476-dcef1229b67b",
+      "nameHe": "איגור זלטאנוביץ",
+      "text": "בכמעט שעה על המגרש נגע בכדור 14 פעמים ולא בעט לשער."
+    },
+    {
+      "playerId": "d080d642-e45f-49f1-b067-f671c16d1dd1",
+      "nameHe": "מוחמד אבו רומי",
+      "text": "ניצח בכל ארבעת המאבקים שלו על הקרקע והצליח בשני תיקולים."
+    },
+    {
+      "playerId": "d413b0ed-f2ae-48d9-9157-9c41e7d6ea64",
+      "nameHe": "עידן נחמיאס",
+      "text": "נגח החוצה במחצית הראשונה ובעיטה שלו בימין נבלמה בשנייה."
+    },
+    {
+      "playerId": "d7e43347-aff0-4882-b0ca-5e481b36b49e",
+      "nameHe": "פורסון אמנקווה",
+      "text": "חילץ עשרה כדורים וקטע שתי מסירות של יובנטוס."
+    },
+    {
+      "playerId": "d8b37462-1e8f-45c2-b055-e97421dd14b9",
+      "nameHe": "מרקו וולף",
+      "text": "ספג חמישה שערים ובכל זאת סיים את הערב עם שמונה הצלות."
+    },
+    {
+      "playerId": "eec1ed54-aceb-4d9b-88f1-042fc2c082de",
+      "nameHe": "פדרו אמאדור",
+      "text": "מסר שתי מסירות מפתח ודייק בשתיים מחמש ההגבהות שלו."
+    }
+  ],
+  "analysisPlan": {
+    "graphics": [
+      {
+        "type": "drawing",
+        "id": "finishing-chances",
+        "titleHe": "כל בעיטה של אקהטור הייתה מסוכנת יותר מהנגיחה של ויטור",
+        "subtitleHe": "הסיכוי המשוער לכבוש בכל ניסיון לפי מודל השערים הצפויים (xG).",
+        "placementInsightId": "chance_creation_mechanism",
+        "drawing": {
+          "width": 448,
+          "height": 283,
+          "altHe": "הנגיחה של ויטור הייתה המצב הטוב ביותר של באר שבע, עם סיכוי של 10% לכבוש. הסיכויים בארבע הבעיטות של אקהטור היו 28%, 14%, 26%, 45% לפי סדר הבעיטות.",
+          "marks": [
+            [
+              "rect",
+              {
+                "x": 0,
+                "y": 0,
+                "width": 448,
+                "height": 283,
+                "rx": 0,
+                "fill": "#fcfcf8"
+              }
+            ],
+            [
+              "rect",
+              {
+                "x": 15,
+                "y": 63,
+                "width": 418,
+                "height": 1,
+                "rx": 0,
+                "fill": "#d3dfd8"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 429,
+                "y": 38,
+                "fontSize": 17,
+                "fill": "#132f29",
+                "fontWeight": 600,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "ויטור · דקה 22"
+            ],
+            [
+              "rect",
+              {
+                "x": 245.6,
+                "y": 24,
+                "width": 42.400000000000006,
+                "height": 16,
+                "rx": 4,
+                "fill": "#ac3b2e"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 209.6,
+                "y": 39,
+                "fontSize": 21,
+                "fill": "#ac3b2e",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "10%"
+            ],
+            [
+              "text",
+              {
+                "x": 429,
+                "y": 100,
+                "fontSize": 17,
+                "fill": "#132f29",
+                "fontWeight": 600,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "אקהטור · דקה 1"
+            ],
+            [
+              "rect",
+              {
+                "x": 169.27999999999997,
+                "y": 86,
+                "width": 118.72000000000001,
+                "height": 16,
+                "rx": 4,
+                "fill": "#087458"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 133.27999999999997,
+                "y": 101,
+                "fontSize": 21,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "28%"
+            ],
+            [
+              "text",
+              {
+                "x": 429,
+                "y": 152,
+                "fontSize": 17,
+                "fill": "#132f29",
+                "fontWeight": 600,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "אקהטור · דקה 15"
+            ],
+            [
+              "rect",
+              {
+                "x": 228.64,
+                "y": 138,
+                "width": 59.36000000000001,
+                "height": 16,
+                "rx": 4,
+                "fill": "#087458"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 192.64,
+                "y": 153,
+                "fontSize": 21,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "14%"
+            ],
+            [
+              "text",
+              {
+                "x": 429,
+                "y": 204,
+                "fontSize": 17,
+                "fill": "#132f29",
+                "fontWeight": 600,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "אקהטור · דקה 53"
+            ],
+            [
+              "rect",
+              {
+                "x": 177.76,
+                "y": 190,
+                "width": 110.24000000000001,
+                "height": 16,
+                "rx": 4,
+                "fill": "#087458"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 141.76,
+                "y": 205,
+                "fontSize": 21,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "26%"
+            ],
+            [
+              "text",
+              {
+                "x": 429,
+                "y": 256,
+                "fontSize": 17,
+                "fill": "#132f29",
+                "fontWeight": 600,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "אקהטור · דקה 82"
+            ],
+            [
+              "rect",
+              {
+                "x": 97.19999999999999,
+                "y": 242,
+                "width": 190.8,
+                "height": 16,
+                "rx": 4,
+                "fill": "#087458"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 61.19999999999999,
+                "y": 257,
+                "fontSize": 21,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "45%"
+            ]
+          ],
+          "detailsHe": [
+            "לפי המודל, מתוך עשר נגיחות ממצבים דומים לזה של ויטור, בממוצע אחת תיכנס."
+          ],
+          "expandHe": "מה המשמעות של 10%?"
+        }
+      },
+      {
+        "type": "drawing",
+        "id": "strikers",
+        "titleHe": "נגיעה אחת יותר, ארבע בעיטות יותר",
+        "subtitleHe": "איסט החליף את זלטאנוביץ בחוד של באר שבע. הנתונים של שניהם מוצגים יחד.",
+        "placementInsightId": "progression_without_quality",
+        "drawing": {
+          "width": 448,
+          "height": 234,
+          "altHe": "זלטאנוביץ ואיסט נגעו בכדור 25 פעמים יחד ולא בעטו. אקהטור נגע בכדור 26 פעמים ובעט ארבע פעמים.",
+          "marks": [
+            [
+              "rect",
+              {
+                "x": 0,
+                "y": 0,
+                "width": 448,
+                "height": 234,
+                "rx": 0,
+                "fill": "#fcfcf8"
+              }
+            ],
+            [
+              "rect",
+              {
+                "x": 12,
+                "y": 14,
+                "width": 121,
+                "height": 202,
+                "rx": 8,
+                "fill": "#e4f2eb"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 72,
+                "y": 51,
+                "fontSize": 19,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "אקהטור"
+            ],
+            [
+              "text",
+              {
+                "x": 221,
+                "y": 51,
+                "fontSize": 18,
+                "fill": "#132f29",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "זלטאנוביץ ואיסט"
+            ],
+            [
+              "rect",
+              {
+                "x": 22,
+                "y": 71,
+                "width": 404,
+                "height": 1,
+                "rx": 0,
+                "fill": "#cbd9d1"
+              }
+            ],
+            [
+              "rect",
+              {
+                "x": 22,
+                "y": 142,
+                "width": 404,
+                "height": 1,
+                "rx": 0,
+                "fill": "#cbd9d1"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 425,
+                "y": 114,
+                "fontSize": 19,
+                "fill": "#425e56",
+                "fontWeight": 650,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "נגיעות בכדור"
+            ],
+            [
+              "text",
+              {
+                "x": 221,
+                "y": 118,
+                "fontSize": 32,
+                "fill": "#132f29",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "25"
+            ],
+            [
+              "text",
+              {
+                "x": 72,
+                "y": 118,
+                "fontSize": 32,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "26"
+            ],
+            [
+              "text",
+              {
+                "x": 425,
+                "y": 188,
+                "fontSize": 19,
+                "fill": "#425e56",
+                "fontWeight": 650,
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "בעיטות"
+            ],
+            [
+              "text",
+              {
+                "x": 221,
+                "y": 192,
+                "fontSize": 32,
+                "fill": "#132f29",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0"
+            ],
+            [
+              "text",
+              {
+                "x": 72,
+                "y": 192,
+                "fontSize": 32,
+                "fill": "#087458",
+                "fontWeight": 750,
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "4"
+            ]
+          ],
+          "detailsHe": [
+            "איגור זלטאנוביץ · 14 נגיעות ב־59 דקות",
+            "ג'בון איסט · 11 נגיעות ב־31 דקות",
+            "ג'ף אקהטור · 26 נגיעות ב־85 דקות"
+          ],
+          "expandHe": "כמה פעמים נגע כל חלוץ בכדור?"
+        }
+      }
+    ]
+  },
+  "factCheck": {
+    "status": "passed",
+    "checkedAt": "2026-12-12T16:45:16.963Z",
+    "evidenceCount": 65,
+    "claimCount": 51,
+    "checks": [
+      {
+        "id": "match-ended",
+        "status": "passed"
+      },
+      {
+        "id": "score-vs-events",
+        "status": "passed",
+        "label": "התוצאה תואמת לאירועי השערים",
+        "detail": "1:5 באירועים"
+      },
+      {
+        "id": "score-vs-players",
+        "status": "passed"
+      },
+      {
+        "id": "shots-home",
+        "status": "passed"
+      },
+      {
+        "id": "shots-away",
+        "status": "passed"
+      },
+      {
+        "id": "target-home",
+        "status": "passed"
+      },
+      {
+        "id": "target-away",
+        "status": "passed"
+      },
+      {
+        "id": "xg-home",
+        "status": "passed"
+      },
+      {
+        "id": "xg-away",
+        "status": "passed"
+      },
+      {
+        "id": "player-goal-events",
+        "status": "passed"
+      },
+      {
+        "id": "flow-shot-total",
+        "status": "passed"
+      },
+      {
+        "id": "timeline-goals",
+        "status": "passed"
+      },
+      {
+        "id": "heatmap-coverage",
+        "status": "passed"
+      },
+      {
+        "id": "history-order",
+        "status": "passed"
+      },
+      {
+        "id": "historical-player-volume",
+        "status": "passed"
+      },
+      {
+        "id": "hebrew-copy-lint",
+        "status": "passed"
+      },
+      {
+        "id": "role-separated-language-review",
+        "status": "passed"
+      },
+      {
+        "id": "editorial-review",
+        "status": "passed",
+        "label": "הנוסח עבר בקרת עברית, בהירות ורצף",
+        "detail": "הנוסח נבדק בעברית, בעובדות וברצף הסיפור."
+      },
+      {
+        "id": "quality-review",
+        "status": "passed"
+      },
+      {
+        "id": "analysis-plan",
+        "status": "passed",
+        "label": "האנליסט בחר תזה, תובנות והשמטות תקינות",
+        "detail": "3 תובנות ו-5 קטגוריות שהושמטו"
+      },
+      {
+        "id": "plan-followed",
+        "status": "passed"
+      },
+      {
+        "id": "game-state-story",
+        "status": "passed",
+        "label": "מצב המשחק מקבל משקל לפני המספרים המצטברים",
+        "detail": "לא זוהה עיוות מהותי בסכומי הבעיטות"
+      },
+      {
+        "id": "explanatory-depth",
+        "status": "passed"
+      },
+      {
+        "id": "historical-audit",
+        "status": "passed"
+      },
+      {
+        "id": "number-discipline",
+        "status": "passed",
+        "label": "המספרים תומכים בסיפור ואינם מחליפים אותו",
+        "detail": "מספרים בפסקאות: 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 3, 3, 1"
+      },
+      {
+        "id": "takeaways-summarize",
+        "status": "passed"
+      },
+      {
+        "id": "summary-player-grounding",
+        "status": "passed"
+      },
+      {
+        "id": "summary-tactical-grounding",
+        "status": "passed"
+      },
+      {
+        "id": "quality-label-definition",
+        "status": "passed"
+      },
+      {
+        "id": "graphic-plan",
+        "status": "passed",
+        "label": "הגרפיקות נבחרו עבור תובנות ושחקנים קיימים",
+        "detail": "2 גרפיקות מתוכננות"
+      },
+      {
+        "id": "structured-evidence-context",
+        "status": "passed"
+      },
+      {
+        "id": "article-tags",
+        "status": "passed"
+      },
+      {
+        "id": "evidence-links",
+        "status": "passed"
+      },
+      {
+        "id": "numeric-claims",
+        "status": "passed",
+        "label": "כל המספרים בטקסט נתמכים",
+        "detail": "לא נמצאו מספרים לא מבוססים"
+      },
+      {
+        "id": "match-player-recaps",
+        "status": "passed"
+      },
+      {
+        "id": "story-contract",
+        "status": "passed"
+      }
+    ]
+  },
+  "readerHash": "443b91d08c3a950c8ba2d4719969c4e92d46ab9f0e682b56aa65588dbcf54b94"
+}

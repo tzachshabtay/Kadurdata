@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createElement, useEffect, useRef, useState, type CSSProperties } from "react";
+import { renderDrawing } from "./StoryDrawing.mjs";
 import {
   ArrowLeft,
   Check,
@@ -8,6 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { articles } from "../content/articles";
+import { MatchStoryGraphic, ShotPitch } from "./MatchStoryGraphics";
 import { LeagueSummaryCard, LeagueRoleGraphic, LeagueClubGraphic, LeaguePlayerGraphic, LeagueLineupGraphic } from "./LeagueAnalysis";
 import {
   isMatchReviewArticle,
@@ -87,6 +89,16 @@ function goalLabel(shot: ArticleShot) {
   return `${shot.eventTime} · ${shot.playerNameHe}`;
 }
 
+function ScoreCrest({ team }: { team: MatchReviewArticle["teams"]["home"] }) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  if (team.logoUrl && team.logoUrl !== failedUrl) {
+    return <img className="score-card-logo" src={team.logoUrl} alt="" onError={() => setFailedUrl(team.logoUrl)} />;
+  }
+  const words = team.nameHe.trim().split(/\s+/);
+  const initials = words.length > 1 ? words.slice(0, 3).map(word => word[0]).join("") : words[0].slice(0, 2);
+  return <span className="score-card-crest" style={{ borderColor: team.color || undefined }} aria-hidden="true">{initials}</span>;
+}
+
 function StoryScoreCard({ article }: { article: MatchReviewArticle }) {
   const { home, away } = article.teams;
   return (
@@ -94,12 +106,12 @@ function StoryScoreCard({ article }: { article: MatchReviewArticle }) {
       <span className="score-card-label">שריקת הסיום</span>
       <div className="score-card-teams">
         <div>
-          {home.logoUrl ? <img className="score-card-logo" src={home.logoUrl} alt="" /> : <span className="score-card-crest hapoel">הפ׳</span>}
+          <ScoreCrest team={home} />
           <strong>{home.nameHe}</strong>
         </div>
         <div className="score-card-result"><strong>{home.score}</strong><i>:</i><strong>{away.score}</strong></div>
         <div>
-          {away.logoUrl ? <img className="score-card-logo" src={away.logoUrl} alt="" /> : <span className="score-card-crest maccabi">מכ׳</span>}
+          <ScoreCrest team={away} />
           <strong>{away.nameHe}</strong>
         </div>
       </div>
@@ -260,21 +272,7 @@ function ShotMap({ article, spec }: { article: MatchReviewArticle; spec: MatchAr
       </figcaption>
       <div className="article-shot-layout">
         <svg className="article-shot-pitch" viewBox={`-2 -3 72 ${depth + 5}`} aria-label="מפת בעיטות" role="group">
-          <g aria-hidden="true">
-            <rect width="68" height={depth} fill="#1d4537" />
-            {Array.from({ length: Math.ceil(depth / 5.25) }, (_, index) => (
-              <rect key={index} y={index * 5.25} width="68" height={Math.min(5.25, depth - index * 5.25)} fill={index % 2 ? "#234c3e" : "#1d4537"} />
-            ))}
-            <g className="article-pitch-lines">
-              <rect width="68" height={depth} />
-              <path d="M13.84 0 V16.5 H54.16 V0 M24.84 0 V5.5 H43.16 V0" />
-              <path d="M26.69 16.5 A9.15 9.15 0 0 0 41.31 16.5" />
-              <path d="M0 52.5 H68 M24.85 52.5 A9.15 9.15 0 0 1 43.15 52.5" />
-              <path d="M30.34 0 V-2.44 H37.66 V0" className="article-pitch-goal" />
-            </g>
-            <circle cx="34" cy="11" r="0.25" fill="#b0c2b7" />
-            <circle cx="34" cy="52.5" r="0.25" fill="#b0c2b7" />
-          </g>
+          <ShotPitch depth={depth} />
           {article.shots.map((shot) => {
             const radius = 0.55 + Math.sqrt(Math.max(0, shot.xg ?? 0)) * 1.25;
             const isHome = shot.teamId === article.teams.home.teamId;
@@ -632,11 +630,15 @@ function PlannedGraphic({ article, spec }: { article: ContentArticle; spec: Arti
     }
     return null;
   }
+  if (spec.type === "drawing") return renderDrawing(spec, createElement);
   if (spec.type === "match_flow") return <MatchFlowGraphic article={article} spec={spec} />;
   if (spec.type === "shot_map") return <ShotMap article={article} spec={spec} />;
   if (spec.type === "team_history") return <HistoricalComparisonGraphic article={article} spec={spec} />;
   if (spec.type === "tactical_heatmap") return <TacticalHeatmapGraphic article={article} spec={spec} />;
   if (spec.type === "player_focus") return <PlayerSpotlight article={article} spec={spec} />;
+  if (spec.type === "central_attempts" || spec.type === "shot_sequence" || spec.type === "unit_distribution" || spec.type === "team_contrast" || spec.type === "touch_return") {
+    return <MatchStoryGraphic article={article} spec={spec} colors={graphicTeamColors(article)} />;
+  }
   return null;
 }
 
@@ -774,7 +776,7 @@ export function BlogView({ onOpenMatch, previewArticle }: BlogViewProps) {
           <div className="story-kicker"><Sparkles size={15} aria-hidden="true" /> {article.kind === "match_review" ? "הסיפור של המשחק" : article.kind === "league_analysis" ? "מבט על הליגה" : "השבוע של הלגיונרים"}</div>
           <p className="story-meta">
             {article.kind === "match_review"
-              ? `${article.match.competitionNameHe}${article.match.roundNumber !== null && article.match.roundNumber !== undefined ? ` · מחזור ${article.match.roundNumber}` : ""} · ${hebrewDate.format(new Date(articleDate))}`
+              ? `${article.match.competitionNameHe === "Europa League" ? "הליגה האירופית" : article.match.competitionNameHe}${article.match.roundNumber !== null && article.match.roundNumber !== undefined ? ` · מחזור ${article.match.roundNumber}` : ""} · ${hebrewDate.format(new Date(articleDate))}`
               : article.kind === "league_analysis" ? `${article.period.competitionNameHe} · ${hebrewDate.format(new Date(article.period.start))} עד ${hebrewDate.format(new Date(article.period.end))} · עונת ${article.period.seasonName}` : `${article.period.labelHe} · עונת ${article.period.seasonName}`}
           </p>
           <h1>{editorial.headline}</h1>
@@ -816,7 +818,7 @@ export function BlogView({ onOpenMatch, previewArticle }: BlogViewProps) {
                 <h2>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph.text}>{paragraph.text}</p>)}
               </section>
-              {graphicsBySection[index].map((graphic) => <PlannedGraphic article={article} key={graphic.type === "league_lineup" ? graphic.id : `${graphic.type}:${graphic.placementInsightId}`} spec={graphic} />)}
+              {graphicsBySection[index].map((graphic) => <PlannedGraphic article={article} key={graphic.type === "drawing" || graphic.type === "league_lineup" ? graphic.id : `${graphic.type}:${graphic.placementInsightId}`} spec={graphic} />)}
             </div>
           ))}
 

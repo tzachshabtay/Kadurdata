@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, mkdtempSync, writeFileSync, existsSync, rmSy
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { blankStoryBrief, assertStoryBrief, assertStoryGate, assertStoredStoryGate, storyEvidenceHash } from "../scripts/content_story_gate.mjs";
+import { authoringDefaults, checkAuthoringSettings, blankStoryBrief, assertStoryBrief, assertStoryGate, assertStoredStoryGate, storyEvidenceHash } from "../scripts/content_story_gate.mjs";
 import { buildReviewPacket, hashJson } from "../scripts/content_language_review.mjs";
 import { stageCandidates } from "../scripts/preview_content_candidate.mjs";
 import { reportingEvidence } from "../scripts/content_match_context.mjs";
@@ -122,6 +122,18 @@ test('match and weekly native finalizers reject unbriefed packages before writin
   }
 });
 
+test('new blog workbenches require actual Astra 6.3 records and preserve earlier drafts', () => {
+  const source = { _workbench: { authoringDefaults } };
+  const model = "gpt-6.3-astra";
+  const authored = { model, reasoningEffort: "high", editorialReview: { model }, qualityReview: { model } };
+  checkAuthoringSettings(source, authored);
+  assert.throws(() => checkAuthoringSettings(source, { ...authored, reasoningEffort: "low" }), /all four roles/);
+  authored.qualityReview.model = "gpt-6.1-sol";
+  assert.throws(() => checkAuthoringSettings(source, authored), /all four roles/);
+  assert.equal(authored.qualityReview.model, "gpt-6.1-sol");
+  assert.doesNotThrow(() => checkAuthoringSettings({}, authored));
+});
+
 test('context-enabled CLI binds the same completed player evidence as finalization',()=>{
   const dir=mkdtempSync(path.join(tmpdir(),'kadurdata-context-brief-'));
   try {
@@ -147,6 +159,10 @@ test('a stale incoming preview preserves existing staged work even after a valid
     const file=path.join(dir,'candidate.json');writeFileSync(file,JSON.stringify(a));
     await stageCandidates([file],stage);
     const staged=path.join(stage,`${a.slug}.json`),original=readFileSync(staged,'utf8');
+    const unrelated=path.join(stage,"other.json");
+    writeFileSync(unrelated,"{}");
+    await stageCandidates([file],stage);
+    assert.equal(readFileSync(unrelated,"utf8"),"{}");
     a.analysisPlan.graphics[0].focusPlayerId='changed-player';
     const invalid=path.join(dir,'stale.json');writeFileSync(invalid,JSON.stringify(a));
     await assert.rejects(stageCandidates([file,invalid],stage),/graphic selection changed/);

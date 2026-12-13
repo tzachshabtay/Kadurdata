@@ -9,7 +9,9 @@ import { analyzeContentHeatmaps } from "./analyze_content_heatmaps.mjs";
 import { shotsOnTargetSummary, shotsOnTargetDetail } from "./content_shot_reconciliation.mjs";
 import { isOwnGoal, shootingAttempts, goalsForTeam } from "./content_goal_events.mjs";
 import { verifiedShotDuplicates } from "./content_shot_duplicates.mjs";
-import { blankStoryBrief } from "./content_story_gate.mjs";
+import { authoringDefaults, blankStoryBrief } from "./content_story_gate.mjs";
+import { matchGraphicTypes, matchStoryGuidance } from "./content_match_graphics.mjs";
+import { drawingGuidance } from "./content_drawings.mjs";
 import { fetchMatchPlayerRows } from "./content_player_rows.mjs";
 import { buildMatchContext, matchContextEvidence } from "./content_match_context.mjs";
 import {
@@ -41,6 +43,7 @@ const ARTICLE_COMPETITION_NAMES_HE = new Map([
   ["uefa champions league", "ליגת האלופות"],
   ["uefa champions league qualifiers", "מוקדמות ליגת האלופות"],
   ["uefa europa league", "הליגה האירופית"],
+  ["europa league", "הליגה האירופית"],
   ["uefa europa league qualifiers", "מוקדמות הליגה האירופית"],
   ["uefa conference league", "הקונפרנס ליג"],
   ["conference league", "הקונפרנס ליג"],
@@ -1205,13 +1208,16 @@ const analysisPlanSchema = {
         type: "object",
         additionalProperties: false,
         properties: {
-          type: { type: "string", enum: ["match_flow", "shot_map", "team_history", "tactical_heatmap", "player_focus"] },
+          type: { type: "string", enum: matchGraphicTypes },
+          id: { type: "string" },
+          drawing: { type: "object" },
           titleHe: { type: "string" },
           subtitleHe: { type: "string" },
           placementInsightId: { type: "string" },
           evidenceIds: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 4 },
           metricCodes: { type: "array", items: { type: "string" }, maxItems: 4 },
           focusPlayerId: { type: "string" },
+          playerIds: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 4 },
         },
         required: ["type", "titleHe", "subtitleHe", "placementInsightId", "evidenceIds", "metricCodes", "focusPlayerId"],
       },
@@ -1592,7 +1598,16 @@ async function editEditorialWithAi(match, evidence, analysisPlan, gameStateConte
   };
 }
 
-function decisiveWindowScorerNames(mechanismContext) {
+// Use the spelling reviewed on this player's card when the feed only
+// supplied a foreign name. Never infer identity from a shared surname.
+function reviewedName(playerId, sourceName, recaps) {
+  if (!playerId || /[א-ת]/u.test(sourceName)) return sourceName;
+  const recap = recaps?.find(row => row.playerId === playerId);
+  return recap?.evidenceIds?.includes(`player.match.${playerId}`) && /[א-ת]/u.test(recap.nameHe)
+    ? recap.nameHe : sourceName;
+}
+
+function decisiveWindowScorerNames(mechanismContext, recaps) {
   const decisiveWindow = mechanismContext?.decisiveWindow;
   if (!decisiveWindow) return [];
   const dominantShooters = decisiveWindow.away?.goals > decisiveWindow.home?.goals
@@ -1604,7 +1619,7 @@ function decisiveWindowScorerNames(mechanismContext) {
     .filter((shooter) => shooter.goals > 0 && shooter.playerNameHe)
     .sort((left, right) => right.goals - left.goals || right.expectedGoals - left.expectedGoals)
     .slice(0, 2)
-    .map((shooter) => shooter.playerNameHe);
+    .map((shooter) => reviewedName(shooter.playerId, shooter.playerNameHe, recaps));
 }
 
 function mentionsPlayerByFullOrIntroducedShortName(sectionCopy, articleCopy, fullName) {
@@ -1614,7 +1629,7 @@ function mentionsPlayerByFullOrIntroducedShortName(sectionCopy, articleCopy, ful
   return sectionCopy.includes(nameParts.slice(1).join(" "));
 }
 
-function chanceMechanismRepresentativeNames(mechanismContext) {
+function chanceMechanismRepresentativeNames(mechanismContext, recaps) {
   return ["home", "away"].flatMap((side) => {
     const shooters = mechanismContext?.teams?.[side]?.leadingShooters ?? [];
     const representative = [...shooters]
@@ -1624,7 +1639,7 @@ function chanceMechanismRepresentativeNames(mechanismContext) {
         || right.centralPenaltyAreaShots - left.centralPenaltyAreaShots
         || right.shots - left.shots
       ))[0];
-    return representative ? [representative.playerNameHe] : [];
+    return representative ? [reviewedName(representative.playerId, representative.playerNameHe, recaps)] : [];
   });
 }
 
@@ -1963,9 +1978,10 @@ function editorialText(editorial) {
   return claimEntries(editorial).map((claim) => claim.text).join(" ");
 }
 
-function buildArticleTags(home, away, players, editorial) {
+function buildArticleTags(home, away, players, editorial, recaps) {
   const text = editorialText(editorial);
   const playerTags = players
+    .map(player => ({ playerId: player.playerId, nameHe: reviewedName(player.playerId, player.nameHe, recaps) }))
     .filter((player) => player.nameHe && player.nameHe.length > 2 && text.includes(player.nameHe))
     .map((player) => ({ id: `player:${player.playerId}`, label: player.nameHe, kind: "player" }));
   return [
@@ -2031,7 +2047,8 @@ function validateAnalysisPlan(analysisPlan, evidence, insightCandidates, gameSta
   if (referencedEvidenceIds.some((id) => !evidenceIds.has(id))) failures.push("analysis plan references unknown evidence");
   if (analysisPlan.narrativeArc.some((step) => step.insightIds.some((id) => !plannedInsightIds.has(id)))) failures.push("narrativeArc references an unselected insight");
   if (analysisPlan.graphics.some((graphic) => !plannedInsightIds.has(graphic.placementInsightId))) failures.push("a graphic is not attached to a selected insight");
-  if (new Set(analysisPlan.graphics.map((graphic) => graphic.type)).size !== analysisPlan.graphics.length) failures.push("graphic types must be distinct within one article");
+  if (analysisPlan.graphics.length < 2 || analysisPlan.graphics.length > 4) failures.push("select two to four graphics");
+  if (new Set(analysisPlan.graphics.map((graphic) => graphic.type === "drawing" ? "drawing."+graphic.id : graphic.type)).size !== analysisPlan.graphics.length) failures.push("graphic identifiers must be distinct within one article");
   if (analysisPlan.graphics.some((graphic) => extractNumbers(`${graphic.titleHe} ${graphic.subtitleHe}`).length > 0)) failures.push("graphic titles and subtitles must not contain numbers");
   const knownPlayerIds = new Set(players.map((player) => player.playerId));
   if (analysisPlan.graphics.some((graphic) => graphic.type === "player_focus" && (!graphic.focusPlayerId || !knownPlayerIds.has(graphic.focusPlayerId)))) failures.push("a player graphic references an unknown player");
@@ -2093,7 +2110,7 @@ function validateAnalysisPlan(analysisPlan, evidence, insightCandidates, gameSta
   return failures;
 }
 
-function buildChecks(match, home, away, players, shots, evidence, editorial, editorialReview, qualityReview, flowWindows, timelineEvents, spatialProfile, historicalContext, tags, requiresAiReview, analysisPlan, insightCandidates, gameStateContext, mechanismContext) {
+function buildChecks(match, home, away, players, shots, evidence, editorial, editorialReview, qualityReview, flowWindows, timelineEvents, spatialProfile, historicalContext, tags, requiresAiReview, analysisPlan, insightCandidates, gameStateContext, mechanismContext, recaps) {
   const homeGoals = goalsForTeam(shots, home.teamId, away.teamId);
   const awayGoals = goalsForTeam(shots, away.teamId, home.teamId);
   const ownGoals = shots.filter(isOwnGoal);
@@ -2187,12 +2204,14 @@ function buildChecks(match, home, away, players, shots, evidence, editorial, edi
   const bodyCopy = editorial.sections.flatMap((section) => section.paragraphs.map((paragraph) => paragraph.text)).join(" ");
   const summaryCopy = `${editorial.conclusion} ${editorial.takeaways.map((takeaway) => takeaway.text).join(" ")}`;
   const ungroundedSummaryPlayers = players
-    .filter((player) => player.nameHe && summaryCopy.includes(player.nameHe) && !bodyCopy.includes(player.nameHe))
-    .map((player) => player.nameHe);
+    .map(player => reviewedName(player.playerId, player.nameHe, recaps))
+    .filter(name => name && summaryCopy.includes(name) && !bodyCopy.includes(name));
   const knownPlayerIds = new Set(players.map((player) => player.playerId));
   const plannedInsightById = new Map(analysisPlan.rankedInsights.map((insight) => [insight.id, insight]));
   const graphicPlanReady = !requiresAiReview || analysisPlan.graphics.every((graphic) => (
-    (graphic.type !== "player_focus" || (graphic.focusPlayerId && knownPlayerIds.has(graphic.focusPlayerId)))
+    matchGraphicTypes.includes(graphic.type)
+    && sectionInsightIds.includes(graphic.placementInsightId)
+    && (graphic.type !== "player_focus" || (graphic.focusPlayerId && knownPlayerIds.has(graphic.focusPlayerId)))
     && (graphic.type !== "team_history" || (
       graphic.metricCodes.length > 0
       && graphic.metricCodes.every((code) => historicalContext.teams.home.metrics[code] || historicalContext.teams.away.metrics[code])
@@ -2207,7 +2226,7 @@ function buildChecks(match, home, away, players, shots, evidence, editorial, edi
     .filter((section) => section.insightIds?.includes("chance_creation_mechanism"))
     .flatMap((section) => section.paragraphs.map((paragraph) => paragraph.text))
     .join(" ");
-  const chanceMechanismRepresentatives = chanceMechanismRepresentativeNames(mechanismContext);
+  const chanceMechanismRepresentatives = chanceMechanismRepresentativeNames(mechanismContext, recaps);
   const chanceMechanismExplainsLocationRolesAndPlayers = !requiresAiReview || !plannedInsightIds.has("chance_creation_mechanism") || (
     /מרכז\s+הרחבה|בתוך\s+הרחבה|מהרחבה|אג(?:ף|פים)|כנפ(?:יים|ף)|חצי[־-]ה?מרחב/.test(chanceMechanismCopy)
     && /שחקני\s+(?:ההתקפה|ההגנה|הקישור)|הקו\s+הקדמי|החלוצים|המגנים|קו\s+ההגנה|הקשרים|חוליית\s+(?:ההתקפה|ההגנה|הקישור)/.test(chanceMechanismCopy)
@@ -2636,7 +2655,9 @@ function authoringTemplate(sourceFilename, analysisPlan, editorial) {
   return {
     schemaVersion: 2,
     source: sourceFilename,
+    authoringDefaults,
     model: "configured-codex-model",
+    drawingInstructions: "Read docs/story-drawings.md and draw original artwork from this game in the workbench before review.",
     authorship: {
       analystAgentId: "analyst-agent-id",
       writerAgentId: "writer-agent-id",
@@ -2705,14 +2726,18 @@ async function prepareWorkbench() {
   const sourcePath = path.join(articleWorkbenchDirectory, "source.json");
   const templatePath = path.join(articleWorkbenchDirectory, "authored.template.json");
 
-  if (!args.force && await currentSkillArticleExists(publishedPath)) {
-    console.log(JSON.stringify({ publishedPath, slug, skipped: true, reason: "current-skill-article-already-published" }, null, 2));
-    return;
+  if (!args.force) {
+    for (const existing of [publishedPath, path.join(projectRoot, "src", "content", "reader", slug + ".json")]) {
+      if (await currentSkillArticleExists(existing)) {
+        console.log(JSON.stringify({ publishedPath:existing, slug, skipped:true, reason:"current-skill-article-already-published" }, null, 2));
+        return;
+      }
+    }
   }
   if (!args.force) {
     try {
       await access(sourcePath);
-      console.log(JSON.stringify({ sourcePath, templatePath, slug, skipped: true, reason: "workbench-already-prepared" }, null, 2));
+      console.log(JSON.stringify({ sourcePath, templatePath, authoringDefaults, drawingGuidance, slug, skipped: true, reason: "workbench-already-prepared" }, null, 2));
       return;
     } catch {
       // Continue when no resumable workbench exists.
@@ -2872,17 +2897,25 @@ async function prepareWorkbench() {
       sourceViews: ["api_matches", "api_match_team_stats", "api_match_player_stats", "api_match_shots", "api_match_player_heatmaps", "365scores_game_detail"],
     },
     _workbench: {
+      authoringDefaults,
       rawMatch: match,
       rawShots: dataset.shots,
     },
   };
 
+  const storyOptions = {
+    authoringDefaults,
+    guidanceHe: matchStoryGuidance,
+    drawingGuidance,
+  };
+  const optionsPath = path.join(articleWorkbenchDirectory, "story-options.json");
   if (!args.dryRun) {
     await mkdir(articleWorkbenchDirectory, { recursive: true });
+    await writeFile(optionsPath, `${JSON.stringify(storyOptions, null, 2)}\n`, "utf8");
     await writeFile(sourcePath, `${JSON.stringify(article, null, 2)}\n`, "utf8");
     await writeFile(templatePath, `${JSON.stringify(authoringTemplate("source.json", analysisPlan, editorial), null, 2)}\n`, "utf8");
   }
-  console.log(JSON.stringify({ sourcePath, templatePath, publishedPath, slug, dryRun: args.dryRun }, null, 2));
+  console.log(JSON.stringify({ sourcePath, templatePath, optionsPath, authoringDefaults, drawingGuidance, publishedPath, slug, dryRun: args.dryRun }, null, 2));
 }
 
 export {
@@ -2895,7 +2928,10 @@ export {
   buildFlowWindows,
   normalizeTimelineEvents,
   claimEntries,
+  chanceMechanismRepresentativeNames,
+  decisiveWindowScorerNames,
   mentionsPlayerByFullOrIntroducedShortName,
+  reviewedName,
   providerComparableTeamXg,
 };
 

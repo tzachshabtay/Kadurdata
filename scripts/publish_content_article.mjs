@@ -6,6 +6,8 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { PIPELINE_VERSION } from "./generate_content_article.mjs";
 import { buildReviewPacket } from "./content_language_review.mjs";
+import { readerArticle } from "./content_reader.mjs";
+import { validateArticle } from "./validate_content_articles.mjs";
 import { assertStoredStoryGate } from "./content_story_gate.mjs";
 import { assertWeeklyEligibility } from "./legionnaire_eligibility.mjs";
 import { assertLeagueData, assertLeagueCopy, LEAGUE_PIPELINE_VERSION } from "./content_league_analysis.mjs";
@@ -90,9 +92,17 @@ async function main() {
       note: args.approvalNote.trim(),
     },
   };
-  const outputPath = path.join(generatedDirectory, `${candidate.slug}.json`);
-  await mkdir(generatedDirectory, { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify(article, null, 2)}\n`, "utf8");
+  const standalone = article.kind === "match_review" && article.analysisPlan.graphics.every(g => g.type === "drawing");
+  const published = standalone ? readerArticle(article, validateArticle) : article;
+  const directory = standalone ? path.join(projectRoot, "src", "content", "reader") : generatedDirectory;
+  const outputPath = path.join(directory, `${candidate.slug}.json`);
+  if (standalone) {
+    const privateDirectory = path.join(projectRoot, ".content-workbench", "published", candidate.slug);
+    await mkdir(privateDirectory, {recursive:true});
+    await writeFile(path.join(privateDirectory, "approved.json"), JSON.stringify(article, null, 2) + "\n", "utf8");
+  }
+  await mkdir(directory, { recursive: true });
+  await writeFile(outputPath, `${JSON.stringify(published, null, 2)}\n`, "utf8");
   console.log(JSON.stringify({ outputPath, slug: candidate.slug, approval: "approved", publishedAt }, null, 2));
 }
 

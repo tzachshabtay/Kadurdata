@@ -4,8 +4,27 @@ import { fileURLToPath } from "node:url";
 import { buildReviewPacket, hashJson } from "./content_language_review.mjs";
 import { reportingEvidence, assertContextUse, withMatchContextEvidence } from "./content_match_context.mjs";
 import { matchPlayerRecapEvidence } from "./content_match_player_recaps.mjs";
+import { checkDrawings, drawingGuidance } from "./content_drawings.mjs";
+import { matchGraphicEvidence } from "./content_match_graphics.mjs";
 
 export const STORY_GATE_VERSION = 1;
+// Planning instructions only. Keep actual attribution empty until the roles run.
+export const authoringDefaults = Object.freeze({
+  model: "gpt-6.3-astra",
+  reasoningEffort: "high",
+  roles: Object.freeze(["analyst", "writer", "Hebrew editor", "blind reviewer"]),
+  guidance: "Use separate contexts and record actual settings. Open on a verified football moment, explain what changed and return to it in the conclusion. Read AGENTS.md before assigning roles.",
+});
+// Preparation stores the requested settings in the private workbench. Never
+// substitute these for a model record, or relabel an existing draft on resume.
+export function checkAuthoringSettings(source, authored) {
+  const request = source._workbench?.authoringDefaults;
+  if (!request) return;
+  const models = [authored.model, authored.editorialReview?.model, authored.qualityReview?.model];
+  if (models.some(model => model !== request.model) || authored.reasoningEffort !== request.reasoningEffort) {
+    throw new Error(`This workbench requests ${request.model} (${request.reasoningEffort}) for all four roles. Run the roles with those settings and record the actual results. Never relabel another model's work.`);
+  }
+}
 export const blankStoryBrief = () => ({ status: "reject", questionHe: "", answerHe: "", tensionHe: "", whyItMattersHe: "", evidenceIds: [], rejectionReasonHe: "" });
 const requireValue = (condition, message) => { if (!condition) throw new Error(`Story gate: ${message}`); };
 const hebrewText = value => typeof value === "string" && value.trim() && /[\u0590-\u05FF]/u.test(value);
@@ -63,6 +82,11 @@ export function assertStoryGate(authored, evidence, { contextRequired = false, i
 // Existing reviewed packages retain their original contract. New finalizations
 // carry a version; deleting their brief must not turn them into legacy content.
 export function assertStoredStoryGate(article) {
+  checkDrawings(article);
+  for (const item of matchGraphicEvidence(article, article.analysisPlan?.graphics, article.editorial)) {
+    requireValue(hashJson(item) === hashJson(article.evidence.find(e => e.id === item.id)),
+      `graphic differs from its reviewed match data: ${item.id}`);
+  }
   const version = article.generation?.storyGateVersion;
   requireValue(version === undefined || version === STORY_GATE_VERSION, "unsupported story gate version.");
   const contextVersion = article.generation?.matchContextVersion;
@@ -83,9 +107,12 @@ async function main() {
   if (!args.includes("--source") || !args.includes("--authored")) throw new Error("Usage: content:check:story --source <source.json> --authored <authored.json>");
   const source = JSON.parse(await readFile(path.resolve(value("--source")), "utf8"));
   const authored = JSON.parse(await readFile(path.resolve(value("--authored")), "utf8"));
-  const evidence = [...withMatchContextEvidence(source.evidence, source.matchContext), ...reportingEvidence(authored.reportingContext), ...(authored.playerRecaps ? matchPlayerRecapEvidence(source.players) : [])];
+  const evidence = [...withMatchContextEvidence(source.evidence, source.matchContext), ...reportingEvidence(authored.reportingContext), ...(authored.playerRecaps ? matchPlayerRecapEvidence(source.players) : []),
+    ...matchGraphicEvidence(source, authored.analysisPlan?.graphics)];
   const brief = assertStoryBrief(authored.analysisPlan?.storyBrief, evidence);
-  console.log(JSON.stringify({ status: "ready_for_writer", storyBriefHash: hashJson(brief), evidenceHash: storyEvidenceHash(brief, evidence), note: "Premise handoff checked; independent narrative review is still required before finalization." }, null, 2));
+  const options = source.kind === "match_review" ? { drawingGuidance } : {};
+  console.log(JSON.stringify({ status: "ready_for_writer", authoringDefaults, storyBriefHash: hashJson(brief), evidenceHash: storyEvidenceHash(brief, evidence), ...options,
+    note: "Premise handoff checked; independent narrative review is still required before finalization." }, null, 2));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch(error => { console.error(error.message); process.exitCode = 1; });

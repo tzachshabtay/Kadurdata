@@ -15,8 +15,10 @@ import {
 import { buildReviewPacket, visibleSentenceEntries } from "./content_language_review.mjs";
 import { postprocessVisibleCopy } from "./postprocess_content_article.mjs";
 import { matchPlayerRecapEvidence, validateMatchPlayerRecaps } from "./content_match_player_recaps.mjs";
-import { assertStoryGate, STORY_GATE_VERSION } from "./content_story_gate.mjs";
+import { assertStoryGate, checkAuthoringSettings, STORY_GATE_VERSION } from "./content_story_gate.mjs";
+import { checkDrawings } from "./content_drawings.mjs";
 import { reportingEvidence, withMatchContextEvidence } from "./content_match_context.mjs";
+import { identifiedShots, matchGraphicEvidence } from "./content_match_graphics.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const generatedDirectory = path.join(projectRoot, "src", "content", "generated");
@@ -203,8 +205,11 @@ async function main() {
     throw new Error("Authored package points to a different source file.");
   }
   rejectScaffoldText(authored);
+  checkAuthoringSettings(source, authored);
   if (!authored.analysisPlan || !authored.editorial) throw new Error("Authored package must include analysisPlan and editorial.");
-  const evidence = [...withMatchContextEvidence(source.evidence, source.matchContext), ...reportingEvidence(authored.reportingContext), ...(authored.playerRecaps ? matchPlayerRecapEvidence(source.players) : [])];
+  const evidence = [...withMatchContextEvidence(source.evidence, source.matchContext), ...reportingEvidence(authored.reportingContext), ...(authored.playerRecaps ? matchPlayerRecapEvidence(source.players) : []),
+    ...matchGraphicEvidence(source, authored.analysisPlan.graphics, authored.editorial)];
+  checkDrawings(source, authored);
   assertStoryGate(authored, evidence, { contextRequired: true, internalReportingRequired: true });
   requirePostprocessedCopy(authored);
   requireCompleteReview(authored.editorialReview, "Editorial review");
@@ -230,7 +235,7 @@ async function main() {
     mode: QUALITY_REVIEW_MODE,
     model,
   };
-  const tags = buildArticleTags(source.teams.home, source.teams.away, source.players, authored.editorial);
+  const tags = buildArticleTags(source.teams.home, source.teams.away, source.players, authored.editorial, authored.playerRecaps);
   const rawMatch = source._workbench?.rawMatch;
   const rawShots = source._workbench?.rawShots;
   if (!rawMatch || !Array.isArray(rawShots)) throw new Error("Source package is missing deterministic workbench inputs.");
@@ -255,6 +260,7 @@ async function main() {
     source.insightCandidates,
     source.gameStateContext,
     source.mechanismContext,
+    authored.playerRecaps,
   );
   if (authored.playerRecaps) checks.push({
     id: "match-player-recaps",
@@ -272,6 +278,7 @@ async function main() {
   const { _workbench, ...publishableSource } = source;
   const article = {
     ...publishableSource,
+    shots: identifiedShots(source),
     status: "draft",
     publishedAt: null,
     finalizedAt,
@@ -282,6 +289,7 @@ async function main() {
       model,
       editorModel: model,
       qualityModel: model,
+      ...(authored.reasoningEffort ? { reasoningEffort: authored.reasoningEffort } : {}),
       pipelineVersion: PIPELINE_VERSION,
       storyGateVersion: STORY_GATE_VERSION,
       matchContextVersion: 2,

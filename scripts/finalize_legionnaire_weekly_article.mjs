@@ -6,7 +6,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { buildReviewPacket } from "./content_language_review.mjs";
 import { assertWeeklyEligibility } from "./legionnaire_eligibility.mjs";
-import { assertStoryGate, STORY_GATE_VERSION } from "./content_story_gate.mjs";
+import { assertStoryGate, checkAuthoringSettings, STORY_GATE_VERSION } from "./content_story_gate.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pipelineVersion = "legionnaire-weekly-v2";
@@ -63,6 +63,7 @@ async function main() {
   const authored = JSON.parse(await readFile(authoredPath, "utf8"));
   if (source.kind !== "legionnaire_weekly" || source.schemaVersion !== 1) throw new Error("Unsupported weekly source schema.");
   assertWeeklyEligibility(source);
+  checkAuthoringSettings(source, authored);
   assertStoryGate(authored, source.evidence);
   if (authored.schemaVersion !== 2 || !authored.editorial || !authored.draftEditorial || !Array.isArray(authored.draftPlayerRecaps) || !Array.isArray(authored.playerRecaps)) throw new Error("Authored copy is incomplete.");
 
@@ -216,6 +217,7 @@ async function main() {
       model: authored.model,
       editorModel: authored.editorialReview.model,
       qualityModel: authored.qualityReview.model,
+      ...(authored.reasoningEffort ? { reasoningEffort: authored.reasoningEffort } : {}),
       pipelineVersion,
       storyGateVersion: STORY_GATE_VERSION,
     },

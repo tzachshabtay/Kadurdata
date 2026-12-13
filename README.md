@@ -122,11 +122,28 @@ Prepare an evidence workbench for the latest eligible match:
 npm run content:prepare
 ```
 
-Invoke `$kadurdata-match-review` in Codex to create `authored.json`, then finalize it using the paths reported by preparation:
+Use GPT-6.3 Astra with high reasoning effort for all four editorial roles by default.
+The preparation and story checks return `authoringDefaults` for the coordinator.
+Keep the actual model record separate from those instructions.
+For match reports illustrated entirely with original drawings, publication validates
+the complete article and keeps its audit under `.content-workbench/published/`.
+Commit the reported `src/content/reader/` file. Check both this folder and
+`src/content/generated/` for existing coverage. CI checks the exported text,
+graphics and review receipt. Local validation also compares them to the private audit.
+Match preparation writes story guidance to `story-options.json`. Start with a question the score
+leaves open. Let the evidence determine whether a paragraph benefits from a visual.
+Draw original graphics for that story in the workbench using [the drawing contract](docs/story-drawings.md).
+Put plain-language labels directly beside each value. Check that a reader can understand
+each comparison without decoding a legend or reading the surrounding paragraphs.
+
+Invoke `$kadurdata-match-review` in Codex to create `authored.json`. Run the story check
+after the analyst's plan and again on the draft. Changed graphics need fresh review.
 
 ```bash
+npm run content:check:story -- --source <source.json> --authored <authored.json>
 npm run content:review-packet -- --authored <authored.json>
 npm run content:finalize -- --source <source.json> --authored <authored.json>
+npm run content:preview -- --candidate <candidate.json> --html-out <preview.html>
 npm run content:validate
 npm run build
 ```

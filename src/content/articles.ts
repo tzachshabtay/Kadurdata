@@ -1,6 +1,6 @@
 import type { ContentArticle } from "./types";
 
-const generatedModules = import.meta.glob("./generated/*.json", {
+const generatedModules = import.meta.glob(["./generated/*.json", "./reader/*.json"], {
   eager: true,
   import: "default",
 }) as Record<string, ContentArticle>;

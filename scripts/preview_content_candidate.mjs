@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { spawn } from "node:child_process";
-import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -15,6 +14,7 @@ function readArguments() {
   const args = process.argv.slice(2);
   const candidatePaths = [];
   let port = 4174;
+  let htmlOut;
   for (let index = 0; index < args.length; index += 1) {
     if (args[index] === "--candidate" && args[index + 1]) {
       candidatePaths.push(args[index + 1]);
@@ -22,9 +22,11 @@ function readArguments() {
     } else if (args[index] === "--port" && args[index + 1]) {
       port = Number(args[index + 1]);
       index += 1;
+    } else if (args[index] === "--html-out" && args[index + 1]) {
+      htmlOut = args[++index];
     }
   }
-  return { candidatePaths, port };
+  return { candidatePaths, port, htmlOut };
 }
 
 function validateCandidate(article, candidatePath) {
@@ -41,14 +43,6 @@ function validateCandidate(article, candidatePath) {
   }
 }
 
-async function clearStagedCandidates(directory) {
-  await mkdir(directory, { recursive: true });
-  const names = await readdir(directory);
-  await Promise.all(names
-    .filter((name) => name.endsWith(".json"))
-    .map((name) => unlink(path.join(directory, name))));
-}
-
 export async function stageCandidates(candidatePaths, directory = reviewDirectory) {
   const candidates = [];
   for (const relativeCandidatePath of candidatePaths) {
@@ -57,8 +51,8 @@ export async function stageCandidates(candidatePaths, directory = reviewDirector
     validateCandidate(article, candidatePath);
     candidates.push({ article, candidatePath });
   }
-  // A rejected incoming draft must not erase the user's existing review stage.
-  await clearStagedCandidates(directory);
+  // Staging another article must leave unrelated previews intact.
+  await mkdir(directory, { recursive: true });
   const staged = [];
   for (const { article, candidatePath } of candidates) {
     const stagedPath = path.join(directory, `${article.slug}.json`);
@@ -71,30 +65,44 @@ export async function stageCandidates(candidatePaths, directory = reviewDirector
 async function main() {
   const args = readArguments();
   if (!args.candidatePaths.length || !Number.isInteger(args.port) || args.port < 1024 || args.port > 65535) {
-    throw new Error("Usage: node scripts/preview_content_candidate.mjs --candidate <candidate.json> [--candidate <candidate.json> ...] [--port <1024-65535>]");
+    throw new Error("Usage: node scripts/preview_content_candidate.mjs --candidate <candidate.json> [--candidate <candidate.json> ...] [--port <1024-65535>] [--html-out <article.html>]");
+  }
+  if (args.htmlOut) {
+    if (args.candidatePaths.length !== 1 || !args.htmlOut.endsWith(".html")) throw new Error("--html-out requires one candidate and an .html destination.");
+    const candidatePath = path.resolve(projectRoot, args.candidatePaths[0]);
+    const article = JSON.parse(await readFile(candidatePath, "utf8"));
+    validateCandidate(article, candidatePath);
+    const { exportContentPreview } = await import("./export_content_preview.mjs");
+    await exportContentPreview(article, path.resolve(args.htmlOut));
+    console.log(path.resolve(args.htmlOut));
+    return;
   }
   const staged = await stageCandidates(args.candidatePaths);
-  const url = `http://127.0.0.1:${args.port}/?lang=he&review=all#blog`;
+  const { createServer } = await import("vite");
+  const server = await createServer({ root: projectRoot, server: { host: "127.0.0.1", port: args.port, strictPort: true } });
+  try {
+    await server.listen();
+  } catch (error) {
+    await server.close();
+    if (!["EPERM", "EACCES", "EADDRINUSE"].includes(error.code) && !error.message.includes("already in use")) throw error;
+    const { exportContentPreview } = await import("./export_content_preview.mjs");
+    for (const { candidatePath, stagedPath, slug } of staged) {
+      const output = path.join(path.dirname(candidatePath), `${slug}.html`);
+      await exportContentPreview(JSON.parse(await readFile(stagedPath, "utf8")), output);
+      console.log(`Preview server unavailable. Open in a browser: ${output}`);
+    }
+    return;
+  }
+  const target = staged.length === 1 ? encodeURIComponent(staged[0].slug) : "all";
+  const url = `http://127.0.0.1:${args.port}/?lang=he&review=${target}#blog`;
   console.log(JSON.stringify({
     url,
     mode: "production-components-local-review",
     candidates: staged,
   }, null, 2));
 
-  const vitePath = path.join(projectRoot, "node_modules", "vite", "bin", "vite.js");
-  const child = spawn(process.execPath, [vitePath, "--host", "127.0.0.1", "--port", String(args.port), "--strictPort"], {
-    cwd: projectRoot,
-    stdio: "inherit",
-  });
-  const stop = (signal) => {
-    if (!child.killed) child.kill(signal);
-  };
-  process.once("SIGINT", () => stop("SIGINT"));
-  process.once("SIGTERM", () => stop("SIGTERM"));
-  child.once("exit", (code, signal) => {
-    if (signal) process.kill(process.pid, signal);
-    else process.exitCode = code ?? 1;
-  });
+  process.once("SIGINT", () => { void server.close(); });
+  process.once("SIGTERM", () => { void server.close(); });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

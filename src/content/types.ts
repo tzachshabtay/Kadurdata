@@ -43,6 +43,7 @@ export type ArticleTeam = {
 
 export type ArticleShot = {
   eventId: string;
+  playerId?: string | null;
   minute: number;
   eventTime: string;
   teamId: string;
@@ -328,7 +329,11 @@ export type ArticleInsight = {
 };
 
 export type MatchArticleGraphicSpec = {
-  type: "match_flow" | "shot_map" | "team_history" | "tactical_heatmap" | "player_focus";
+  type: "match_flow" | "shot_map" | "team_history" | "tactical_heatmap" | "player_focus"
+    | "central_attempts" | "shot_sequence" | "unit_distribution" | "team_contrast" | "touch_return" | "drawing";
+  id?: string;
+  drawing?: import("../blog/StoryDrawing.mjs").Drawing;
+  playerIds?: string[];
   titleHe: string;
   subtitleHe: string;
   placementInsightId: string;
@@ -438,6 +443,7 @@ export type ArticleAnalysisPlan<TGraphic extends ArticleGraphicSpec = ArticleGra
 };
 
 export type ArticleGeneration = {
+  reasoningEffort?: string;
   storyGateVersion?: 1;
   matchContextVersion?: 1 | 2;
   mode: string;

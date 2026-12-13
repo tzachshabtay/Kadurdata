@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { buildReviewPacket, hashJson } from "./content_language_review.mjs";
-import { assertStoryGate, STORY_GATE_VERSION } from "./content_story_gate.mjs";
+import { assertStoryGate, checkAuthoringSettings, STORY_GATE_VERSION } from "./content_story_gate.mjs";
 import { derivePlayerComparison, preparePlayerComparisonInput, playerInputHash, PLAYER_COMPARISON_METRICS } from "./content_league_player_comparison.mjs";
 
 import { validateRoundLineups, verifyRoundSnapshot } from "./content_round_review.mjs";
@@ -252,10 +252,11 @@ export function assertLeagueCopy(source, authored, { draftRequired = false } = {
 const articleClubs = source => new Set(source.clubComparison?.clubs.map(c => c.teamId) ?? []);
 
 export function finalizeLeagueArticle(source, authored, now = new Date().toISOString()) {
+  checkAuthoringSettings(source, authored);
   assert(source.generation?.mode === "codex_skill_workbench" && source.generation.pipelineVersion === LEAGUE_PIPELINE_VERSION, "Source is not a prepared league workbench.");
   assertLeagueData(source);
-  const supportedModels = ["gpt-6-astra", "gpt-6.1-sol"];
-  assert(authored.schemaVersion === 2 && supportedModels.includes(authored.model) && authored.editorialReview?.model === authored.model && authored.qualityReview?.model === authored.model, "League authoring requires matching recorded GPT-6 Astra or GPT-6.1 Sol roles.");
+  const supportedModels = ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.3-astra"];
+  assert(authored.schemaVersion === 2 && supportedModels.includes(authored.model) && authored.editorialReview?.model === authored.model && authored.qualityReview?.model === authored.model, "League authoring requires a supported model and matching recorded roles.");
   const counts = assertLeagueCopy(source,authored,{draftRequired:true});
   assertStoryGate(authored, source.evidence);
   const roundReview = source.snapshot.format === "round_review";
@@ -279,5 +280,7 @@ export function finalizeLeagueArticle(source, authored, now = new Date().toISOSt
     ["numeric-claims","כל המספרים מקושרים לראיות",`${counts.claims} טענות נבדקו`],
   ].map(([id,label,detail])=>({id,label,detail,status:"passed"}));
   const generation = { mode:"codex_skill_candidate", pipelineVersion:LEAGUE_PIPELINE_VERSION, storyGateVersion:STORY_GATE_VERSION, model:authored.model, analystModel:authored.model, writerModel:authored.model, editorModel:authored.editorialReview.model, qualityModel:authored.qualityReview.model };
-  return { ...source, language:"he",status:"draft",publishedAt:null,finalizedAt:now,generation,authorship:authored.authorship,approval:{status:"pending",approvedAt:null,note:null},tags:[{id:"topic:league-analysis",label:"ניתוח ליגה",kind:"topic"},roundReview ? {id:"topic:round-review",label:"סיכום הסיבוב",kind:"topic"} : {id:"topic:positions",label:"תפקידים במגרש",kind:"topic"}],aiDisclosure:authored.aiDisclosure,analysisPlan:authored.analysisPlan,editorial:authored.editorial,editorialReview:authored.editorialReview,qualityReview:authored.qualityReview,factCheck:{status:"passed",checkedAt:now,checks,evidenceCount:source.evidence.length,claimCount:counts.claims,sourceViews:roundReview ? ["api_matches","round records", ...(source.lineupRatings ? ["rating_365"] : [])] : ["api_matches","api_match_player_stats"]} };
+  if (authored.reasoningEffort) generation.reasoningEffort = authored.reasoningEffort;
+  const { _workbench, ...publishable } = source;
+  return { ...publishable, language:"he",status:"draft",publishedAt:null,finalizedAt:now,generation,authorship:authored.authorship,approval:{status:"pending",approvedAt:null,note:null},tags:[{id:"topic:league-analysis",label:"ניתוח ליגה",kind:"topic"},roundReview ? {id:"topic:round-review",label:"סיכום הסיבוב",kind:"topic"} : {id:"topic:positions",label:"תפקידים במגרש",kind:"topic"}],aiDisclosure:authored.aiDisclosure,analysisPlan:authored.analysisPlan,editorial:authored.editorial,editorialReview:authored.editorialReview,qualityReview:authored.qualityReview,factCheck:{status:"passed",checkedAt:now,checks,evidenceCount:source.evidence.length,claimCount:counts.claims,sourceViews:roundReview ? ["api_matches","round records", ...(source.lineupRatings ? ["rating_365"] : [])] : ["api_matches","api_match_player_stats"]} };
 }

@@ -6,13 +6,17 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { buildReviewPacket } from "./content_language_review.mjs";
 import { assertStoredStoryGate } from "./content_story_gate.mjs";
+import { readerArticle, validateReader } from "./content_reader.mjs";
 import { assertLeagueData, assertLeagueCopy, LEAGUE_PIPELINE_VERSION } from "./content_league_analysis.mjs";
 import { matchPlayerRecapEvidence, validateMatchPlayerRecaps } from "./content_match_player_recaps.mjs";
 import { storedGoalErrors } from "./content_goal_events.mjs";
 import { storedShotDuplicateErrors } from "./content_shot_duplicates.mjs";
 import {
   AWKWARD_FOOTBALL_COPY_PATTERNS,
+  chanceMechanismRepresentativeNames,
+  decisiveWindowScorerNames,
   mentionsPlayerByFullOrIntroducedShortName,
+  reviewedName,
 } from "./generate_content_article.mjs";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,35 +45,6 @@ function claims(article) {
     ...(article.playerRecaps ?? []).map((recap) => ({ text: recap.text, evidenceIds: recap.evidenceIds })),
     { text: article.editorial.conclusion, evidenceIds: article.editorial.conclusionEvidenceIds },
   ];
-}
-
-function decisiveWindowScorerNames(mechanismContext) {
-  const decisiveWindow = mechanismContext?.decisiveWindow;
-  if (!decisiveWindow) return [];
-  const dominantShooters = decisiveWindow.away?.goals > decisiveWindow.home?.goals
-    ? decisiveWindow.awayShooters
-    : decisiveWindow.home?.goals > decisiveWindow.away?.goals
-      ? decisiveWindow.homeShooters
-      : [...(decisiveWindow.homeShooters ?? []), ...(decisiveWindow.awayShooters ?? [])];
-  return [...(dominantShooters ?? [])]
-    .filter((shooter) => shooter.goals > 0 && shooter.playerNameHe)
-    .sort((left, right) => right.goals - left.goals || right.expectedGoals - left.expectedGoals)
-    .slice(0, 2)
-    .map((shooter) => shooter.playerNameHe);
-}
-
-function chanceMechanismRepresentativeNames(mechanismContext) {
-  return ["home", "away"].flatMap((side) => {
-    const shooters = mechanismContext?.teams?.[side]?.leadingShooters ?? [];
-    const representative = [...shooters]
-      .filter((shooter) => shooter.playerNameHe && shooter.shots >= 2)
-      .sort((left, right) => (
-        right.expectedGoals - left.expectedGoals
-        || right.centralPenaltyAreaShots - left.centralPenaltyAreaShots
-        || right.shots - left.shots
-      ))[0];
-    return representative ? [representative.playerNameHe] : [];
-  });
 }
 
 function validateArticle(article, filename) {
@@ -266,7 +241,7 @@ function validateArticle(article, filename) {
   if (primaryInsightIds.some((id) => !sectionInsightIds.includes(id))) fail("a primary insight is missing from the article sections");
   const graphics = article.analysisPlan?.graphics ?? [];
   if (graphics.length < 2 || graphics.length > 4) fail("analysis plan must select 2–4 graphics");
-  if (new Set(graphics.map((graphic) => graphic.type)).size !== graphics.length) fail("graphic types must be distinct");
+  if (new Set(graphics.map((graphic) => graphic.type === "drawing" ? "drawing."+graphic.id : graphic.type)).size !== graphics.length) fail("graphic identifiers must be distinct");
   const plannedInsightById = new Map((article.analysisPlan?.rankedInsights ?? []).map((insight) => [insight.id, insight]));
   const candidateCategoryById = new Map((article.insightCandidates ?? []).map((candidate) => [candidate.id, candidate.category]));
   for (const insight of (article.analysisPlan?.rankedInsights ?? []).filter((item) => candidateCategoryById.get(item.id) === "spatial")) {
@@ -308,7 +283,7 @@ function validateArticle(article, filename) {
       .filter((section) => section.insightIds?.includes("decisive_window_mechanism"))
       .flatMap((section) => section.paragraphs.map((paragraph) => paragraph.text))
       .join(" ");
-    const missingScorers = decisiveWindowScorerNames(article.mechanismContext)
+    const missingScorers = decisiveWindowScorerNames(article.mechanismContext, article.playerRecaps)
       .filter((name) => !mentionsPlayerByFullOrIntroducedShortName(decisiveCopy, articleCopy, name));
     if (missingScorers.length) fail(`decisive-window scorers are missing from the article body: ${missingScorers.join(", ")}`);
   }
@@ -320,7 +295,7 @@ function validateArticle(article, filename) {
     const explainsShotLocation = /מרכז\s+הרחבה|בתוך\s+הרחבה|מהרחבה|אג(?:ף|פים)|כנפ(?:יים|ף)|חצי[־-]ה?מרחב/.test(chanceCopy);
     const explainsRoleDivision = /שחקני\s+(?:ההתקפה|ההגנה|הקישור)|הקו\s+הקדמי|החלוצים|המגנים|קו\s+ההגנה|הקשרים|חוליית\s+(?:ההתקפה|ההגנה|הקישור)/.test(chanceCopy);
     if (!explainsShotLocation || !explainsRoleDivision) fail("chance-creation section does not connect shot location with role division");
-    const missingRepresentatives = chanceMechanismRepresentativeNames(article.mechanismContext)
+    const missingRepresentatives = chanceMechanismRepresentativeNames(article.mechanismContext, article.playerRecaps)
       .filter((name) => !chanceCopy.includes(name));
     if (missingRepresentatives.length) fail(`chance-creation section is missing representative finishers: ${missingRepresentatives.join(", ")}`);
   }
@@ -366,8 +341,8 @@ function validateArticle(article, filename) {
   }
   const summaryCopy = `${article.editorial.conclusion} ${article.editorial.takeaways.map((takeaway) => takeaway.text).join(" ")}`;
   const ungroundedSummaryPlayers = article.players
-    .filter((player) => player.nameHe && summaryCopy.includes(player.nameHe) && !bodyCopy.includes(player.nameHe))
-    .map((player) => player.nameHe);
+    .map(player => reviewedName(player.playerId, player.nameHe, article.playerRecaps))
+    .filter(name => name && summaryCopy.includes(name) && !bodyCopy.includes(name));
   if (ungroundedSummaryPlayers.length) fail(`players appear first in the summary: ${ungroundedSummaryPlayers.join(", ")}`);
   const summaryRolePatterns = [
     /שחקני\s+ההתקפה|הקו\s+הקדמי|החלוצים|חוליית\s+ההתקפה/,
@@ -405,6 +380,25 @@ async function main() {
     }
     publishedCount += 1;
     failures.push(...validateArticle(article, file));
+  }
+  const readerDirectory = path.join(projectRoot, "src", "content", "reader");
+  const readerFiles = await readdir(readerDirectory).catch(error => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  for (const file of readerFiles.filter(name => name.endsWith(".json"))) {
+    if (files.includes(file)) throw new Error("Duplicate published article " + file);
+    const reader = JSON.parse(await readFile(path.join(readerDirectory, file), "utf8"));
+    validateReader(reader, file);
+    const audit = path.join(projectRoot, ".content-workbench", "published", reader.slug, "approved.json");
+    const local = await readFile(audit, "utf8").catch(error => {
+      if (error.code === "ENOENT") return null;
+      throw error;
+    });
+    if (local !== null && readerArticle(JSON.parse(local), validateArticle).readerHash !== reader.readerHash) {
+      throw new Error(file + ": public article differs from the approved local package");
+    }
+    publishedCount++;
   }
   if (failures.length) throw new Error(`Content validation failed:\n${failures.map((failure) => `- ${failure}`).join("\n")}`);
   console.log(`${publishedCount} approved article(s) passed validation; ${pendingCount} candidate(s) remain unpublished.`);

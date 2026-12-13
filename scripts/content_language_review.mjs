@@ -58,6 +58,16 @@ function visibleSentenceEntries(editorial, analysisPlan, playerRecaps = [], repo
   (analysisPlan?.graphics ?? []).forEach((graphic, index) => {
     appendSentences(entries, `analysisPlan.graphics.${index}.titleHe`, graphic.titleHe);
     appendSentences(entries, `analysisPlan.graphics.${index}.subtitleHe`, graphic.subtitleHe);
+    if (graphic.type === "drawing") {
+      const d = graphic.drawing;
+      const prefix = `analysisPlan.graphics.${index}.drawing`;
+      appendSentences(entries, prefix+".altHe", d.altHe);
+      appendSentences(entries, prefix+".expandHe", d.expandHe);
+      d.marks.forEach(([tag,,label],i) => {
+        if (tag === "text") appendSentences(entries, prefix+".marks."+i, label);
+      });
+      d.detailsHe?.forEach((row,i)=>appendSentences(entries, prefix+".detailsHe."+i, row));
+    }
     if (graphic.type === "league_lineup") {
       appendSentences(entries, `analysisPlan.graphics.${index}.formation`, graphic.formation);
       graphic.lineup.forEach((row, playerIndex) => {
@@ -110,11 +120,17 @@ function buildReviewPacket(authored) {
   // Published match reviews were reviewed with the original normalization. Weekly v2
   // packages opt into prefix-aware Hebrew normalization by carrying playerRecaps.
   const normalizationVersion = league || Array.isArray(authored.playerRecaps) ? "v2" : "v1";
-  const withoutNumbers = league || authored.reportingContext ? sentences.map(entry => ({ ...entry, text: removeNumbers(entry.text) })) : numberlessEntries(authored.editorial, authored.analysisPlan, playerRecaps, normalizationVersion);
+  const drawings = authored.analysisPlan?.graphics?.filter(g => g.type === "drawing");
+  // Preserve existing review hashes. For newly authored drawings, keep the city name legible.
+  const mask = drawings?.length
+    ? text => removeNumbers(text.replaceAll("באר שבע", "\uE002")).replaceAll("\uE002", "באר שבע")
+    : removeNumbers;
+  const withoutNumbers = league || authored.reportingContext ? sentences.map(entry => ({ ...entry, text: mask(entry.text) })) : numberlessEntries(authored.editorial, authored.analysisPlan, playerRecaps, normalizationVersion);
   const copy = league ? { editorial: authored.editorial, graphics: authored.analysisPlan?.graphics, aiDisclosure: authored.aiDisclosure } : Array.isArray(authored.playerRecaps)
     ? { editorial: authored.editorial, playerRecaps }
     : authored.editorial;
-  const finalCopy = authored.reportingContext ? { ...copy, reportingContext: authored.reportingContext } : copy;
+  const originalCopy = authored.reportingContext ? { ...copy, reportingContext: authored.reportingContext } : copy;
+  const finalCopy = drawings?.length ? { ...originalCopy, drawings } : originalCopy;
   const draftCopy = Array.isArray(authored.draftPlayerRecaps)
     ? { editorial: authored.draftEditorial, playerRecaps: authored.draftPlayerRecaps }
     : authored.draftEditorial;

@@ -5,7 +5,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
-import { blankStoryBrief } from "./content_story_gate.mjs";
+import { authoringDefaults, blankStoryBrief } from "./content_story_gate.mjs";
 import { filterLegionnaireHistory } from "./legionnaire_eligibility.mjs";
 import { rollingReportingWindow, isWithinReportingWindow, filterCompletedHistory } from "./legionnaire_reporting_window.mjs";
 
@@ -401,6 +401,7 @@ async function main() {
     slug,
     language: "he",
     kind: "legionnaire_weekly",
+    _workbench: { authoringDefaults },
     generatedAt: new Date().toISOString(),
     period: { ...period, seasonName },
     summary,
@@ -419,6 +420,7 @@ async function main() {
   };
   const authoredTemplate = {
     schemaVersion: 2,
+    authoringDefaults,
     model: null,
     authorship: { analystAgentId: "", writerAgentId: "", editorAgentId: "", reviewerAgentId: "" },
     analysisPlan: {
@@ -452,7 +454,7 @@ async function main() {
   await mkdir(workbenchDirectory, { recursive: true });
   await writeFile(path.join(workbenchDirectory, "source.json"), `${JSON.stringify(source, null, 2)}\n`, "utf8");
   await writeFile(path.join(workbenchDirectory, "authored.template.json"), `${JSON.stringify(authoredTemplate, null, 2)}\n`, "utf8");
-  console.log(JSON.stringify({ slug, workbenchDirectory, period: source.period, summary: { ...summary, players: undefined }, topCandidates: source.insightCandidates.slice(0, 8) }, null, 2));
+  console.log(JSON.stringify({ slug, workbenchDirectory, authoringDefaults, period: source.period, summary: { ...summary, players: undefined }, topCandidates: source.insightCandidates.slice(0, 8) }, null, 2));
 }
 
 main().catch((error) => {

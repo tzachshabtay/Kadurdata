@@ -29,6 +29,7 @@ function postprocessVisibleCopy(authored) {
       ...authored.analysisPlan,
       graphics: (authored.analysisPlan?.graphics ?? []).map((graphic) => ({
         ...graphic,
+        ...(graphic.type === "drawing" ? { drawing: normalizeStrings(graphic.drawing) } : {}),
         titleHe: normalizeVisibleString(graphic.titleHe),
         subtitleHe: normalizeVisibleString(graphic.subtitleHe),
       })),
