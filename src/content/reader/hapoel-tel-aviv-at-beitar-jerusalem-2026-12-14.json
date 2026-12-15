@@ -1,0 +1,1904 @@
+{
+  "slug": "hapoel-tel-aviv-at-beitar-jerusalem-2026-12-14",
+  "kind": "match_review",
+  "language": "he",
+  "status": "published",
+  "publishedAt": "2026-12-15T17:09:49.574Z",
+  "aiDisclosure": "גילוי נאות: הכתבה נוצרה בעזרת בינה מלאכותית על בסיס נתוני כדורדאטה. הנתונים והטענות המספריות עברו בדיקות אוטומטיות לפני הפרסום.",
+  "match": {
+    "matchId": "27916d0e-05b1-4080-90a9-67961f696ad7",
+    "seasonId": "0d341d85-0851-471a-bd8d-cde7d9900428",
+    "roundId": "8f9e52a7-d103-455f-9a00-8f2083f55afc",
+    "competitionId": "751dfa60-8e4e-40d2-abd2-21975fe82c0b",
+    "competitionNameHe": "ליגת העל",
+    "scheduledAt": "2026-12-14T18:30:00+00:00",
+    "roundNumber": 14
+  },
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-12-15T17:09:49.574Z"
+  },
+  "generation": {
+    "pipelineVersion": "match-review-v23",
+    "mode": "codex_skill",
+    "model": "gpt-6.3-astra",
+    "reasoningEffort": "high"
+  },
+  "authorship": {
+    "analystAgentId": "5f18abc96c577bf4f78c3931ebc8e176ab30036cbd38a1aac02372bbf4a19f50",
+    "writerAgentId": "552c5d78895503b7819a2c5a705009b1b145032304256d17e449b335ef4d960a",
+    "editorAgentId": "dfa39dc40b91ecf6647c5ceee9d75b0ddaf032175c52b9ee463b09830b064627",
+    "reviewerAgentId": "9bb1a020e4f251672cac51cbfd37ad8e1b4db490dc0c5ba608763bc572c8a682"
+  },
+  "editorialReview": {
+    "mode": "codex_skill_editor",
+    "status": "passed",
+    "finalHash": "389550195f88e689ce26a452c5bf5cb0826f39ae978f7367d1e3a93f13bd0198"
+  },
+  "qualityReview": {
+    "mode": "codex_skill_quality_gate",
+    "status": "passed",
+    "checks": {
+      "naturalHebrew": true,
+      "footballHebrew": true,
+      "numericClarity": true,
+      "cohesiveNarrative": true,
+      "storyValue": true,
+      "numberDiscipline": true,
+      "highVolumeComparisonsOnly": true,
+      "evidenceFaithfulness": true,
+      "gameStateContext": true,
+      "graphicRelevance": true,
+      "explanatoryDepth": true,
+      "playerRoleAttribution": true,
+      "historicalAuditComplete": true
+    },
+    "issues": [],
+    "reviewedHash": "389550195f88e689ce26a452c5bf5cb0826f39ae978f7367d1e3a93f13bd0198"
+  },
+  "tags": [
+    {
+      "id": "team:9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "label": "בית\"ר ירושלים",
+      "kind": "team"
+    },
+    {
+      "id": "team:63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "label": "הפועל תל אביב",
+      "kind": "team"
+    },
+    {
+      "id": "player:3852f187-46f1-4b69-98b5-8c5929559aee",
+      "label": "צ'יקו",
+      "kind": "player"
+    },
+    {
+      "id": "player:3d0920a0-27b3-4d71-9137-c64857007639",
+      "label": "אסף צור",
+      "kind": "player"
+    },
+    {
+      "id": "player:458dd54c-09b5-49aa-a8b8-1e1062ea2987",
+      "label": "אל ים קנצפולסקי",
+      "kind": "player"
+    },
+    {
+      "id": "player:52dacd81-dc4a-4b4f-b4ed-4b986de0a3db",
+      "label": "מרקוס קוקו",
+      "kind": "player"
+    },
+    {
+      "id": "player:d836ba72-edd3-4af4-a136-6d9337584c16",
+      "label": "פרננד מאיימבו",
+      "kind": "player"
+    },
+    {
+      "id": "player:1bc85704-3d11-459f-b5b7-70bb294cbef5",
+      "label": "יהונתן עוזר",
+      "kind": "player"
+    },
+    {
+      "id": "player:289b97be-4022-42f1-b1e5-3769745f0d2e",
+      "label": "נאנא אנטווי",
+      "kind": "player"
+    },
+    {
+      "id": "player:86a40770-aa8b-42ad-8e29-d0cc91aebc1f",
+      "label": "ג'ונבוסקו קאלו",
+      "kind": "player"
+    },
+    {
+      "id": "player:96ccd578-7aaa-4826-be5c-0adf707cef7e",
+      "label": "אורי עזו",
+      "kind": "player"
+    },
+    {
+      "id": "player:a9d814e8-0166-40a7-97b7-8a36ffa7ff6e",
+      "label": "יוג'ין אנסה",
+      "kind": "player"
+    },
+    {
+      "id": "player:b7d42ab2-008d-451c-a8c7-133c06db07cb",
+      "label": "עומר אצילי",
+      "kind": "player"
+    },
+    {
+      "id": "player:c2d19482-7742-4aea-87e5-12cb5a890296",
+      "label": "לוקה גאדראני",
+      "kind": "player"
+    },
+    {
+      "id": "player:c475c4d5-147e-47f5-8ae9-f3a326ba77a7",
+      "label": "תומר יוספי",
+      "kind": "player"
+    },
+    {
+      "id": "topic:match-summary",
+      "label": "סיכום משחק",
+      "kind": "topic"
+    }
+  ],
+  "editorial": {
+    "headline": "בית\"ר בעטה 23 פעמים. למה הניצחון היה תלוי בהצלה של עוזר?",
+    "dek": "גם מול עשרה שחקנים התקשתה בית\"ר ירושלים לסדר לחלוצים שלה מצבים מקרוב. המגן נאנא אנטווי כבש מקרן קצרה, אבל דווקא הפועל תל אביב הגיעה למצב הטוב במשחק, עמוק בתוספת הזמן.",
+    "conclusion": "בית\"ר הצליחה להרחיק את הפועל מהשער שלה כמעט עד השריקה. גם ביתרון מספרי היא התקשתה לסדר לחלוצים שלה מצבים מקרוב. אנטווי מצא את הפינה מהצד, אבל כדי שהשער הזה יספיק לניצחון, עוזר היה צריך לעצור את קנצפולסקי מהאמצע.",
+    "sections": [
+      {
+        "heading": "מה השתנה אחרי האדום לצ׳יקו?",
+        "insightIds": [
+          "game_state_distortion"
+        ],
+        "paragraphs": [
+          {
+            "text": "בדקה ה־94 בעטה הפועל תל אביב לראשונה למסגרת. אל ים קנצפולסקי בעט בשמאל ממרכז הרחבה, יהונתן עוזר הדף ובית\"ר ירושלים ניצחה 0:1 בטדי. אחרי שלוש תוצאות תיקו בחמשת משחקי הליגה הקודמים שלה, בית\"ר כמעט שמטה שוב שתי נקודות."
+          },
+          {
+            "text": "אליניב ברדה אמר אחרי המשחק שעד להרחקה של צ'יקו בדקה ה־33 המשחק היה שקול, ושהכרטיס האדום הכריע אותו. בית\"ר אמנם בעטה עד אז חמש פעמים לעומת פעם אחת של הפועל, אבל אסף צור נאלץ לעצור רק בעיטה אחת, של עומר אצילי מחוץ לרחבה."
+          },
+          {
+            "text": "אחרי ההרחקה בעטה בית\"ר עוד 18 פעמים. הפועל לא בעטה שוב עד אותה התקפה בתוספת הזמן. איך הצליחה בית\"ר להרחיק את הפועל משערה כל כך הרבה זמן, ובכל זאת להסתבך בסיום?"
+          }
+        ]
+      },
+      {
+        "heading": "הבלם החמיץ מקרוב, המגן כבש מהצד",
+        "insightIds": [
+          "decisive_match_window"
+        ],
+        "paragraphs": [
+          {
+            "text": "מהדקה ה־61 ועד הדקה ה־75 אף אחד משחקני ההתקפה של בית\"ר לא בעט לשער. דווקא הבלם לוקה גאדראני הגיע למצב הנוח ביותר באותן דקות ונגח מקרוב מעל המשקוף."
+          },
+          {
+            "text": "בדקה ה־65 נכנס תומר יוספי במקום ג'ונבוסקו קאלו. בדקה ה־71 הוא הוציא קרן קצרה לנאנא אנטווי, שנשאר פנוי בצד ימין של הרחבה. המגן הימני בעט לפינה הרחוקה והכניע את צור."
+          },
+          {
+            "text": "דווקא אחרי שעלתה ליתרון הגיעה בית\"ר למצב הכי טוב שלה. בדקה ה־78 יוג'ין אנסה השאיר את אורי עזו מול צור, ועזו בעט מקרוב מעל המשקוף. במקום לגמור את המשחק, בית\"ר השאירה להפועל הזדמנות לחלץ נקודה."
+          }
+        ]
+      },
+      {
+        "heading": "איך קנצפולסקי הגיע למצב טוב יותר מעזו?",
+        "insightIds": [
+          "chance_creation_mechanism"
+        ],
+        "paragraphs": [
+          {
+            "text": "שחקני ההתקפה של בית\"ר הרבו להכין מצבים לאחרים. הם מסרו תשע מסירות מפתח, יותר מהקשרים ומשחקני ההגנה יחד, ודווקא הקשרים בעטו הכי הרבה. מבין שמונה הבעיטות של שחקני ההתקפה, רק זו של עזו אחרי שער היתרון באה ממרכז הרחבה."
+          },
+          {
+            "text": "עומר אצילי, שפתח בכנף ימין, בעט שלוש פעמים, כולן מחוץ לרחבה. גם ג'ונבוסקו קאלו, ששיחק בחוד, הגיע רק פעם אחת לבעיטה מתוך הרחבה. צור עצר אותו בדקה ה־37, ועד שהוחלף קאלו לא בעט שוב."
+          },
+          {
+            "text": "שתי מסירות המפתח של הפועל באו משחקני הגנה, ושתיהן באותה התקפה. המגן מרקוס קוקו הגביה מימין, הבלם פרננד מאיימבו הוריד בראש והקשר המחליף אל ים קנצפולסקי בעט ממרכז הרחבה. זה היה המצב הטוב במשחק, עם 0.24 שערים צפויים לעומת 0.15 בבעיטה של עזו."
+          },
+          {
+            "text": "קנצפולסקי גם בעט היטב. כשמביאים בחשבון לאן בעט, הבעיטה שלו לבדה הייתה שווה 0.76 שערים צפויים, לעומת 0.49 לכל שש הבעיטות של בית\"ר למסגרת יחד."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "text": "עוד לפני שצ'יקו הורחק בית\"ר בעטה יותר מהפועל, אבל צור נדרש להצלה אחת בלבד."
+      },
+      {
+        "text": "אצילי בעט רק מחוץ לרחבה וקאלו בעט מתוכה פעם אחת. המגן אנטווי הכריע בקרן קצרה."
+      },
+      {
+        "text": "בהתקפה היחידה שבה הפועל בעטה אחרי ההרחקה, קוקו ומאיימבו סידרו לקנצפולסקי את המצב הטוב במשחק."
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "בית\"ר ירושלים",
+      "score": 1,
+      "color": "#FDC90D",
+      "logoUrl": "https://imagecache.365scores.com/image/upload/f_png,w_128,h_128,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v2/Competitors/559",
+      "stats": {
+        "team_total_shots": 23,
+        "team_expected_goals": 1.34,
+        "team_big_chances_created": 1
+      }
+    },
+    "away": {
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "הפועל תל אביב",
+      "score": 0,
+      "color": "#CC0000",
+      "logoUrl": "https://imagecache.365scores.com/image/upload/f_png,w_128,h_128,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v5/Competitors/567",
+      "stats": {
+        "team_total_shots": 3,
+        "team_expected_goals": 0.3,
+        "team_big_chances_created": 1
+      }
+    }
+  },
+  "players": [
+    {
+      "playerId": "36f57796-5c66-49ef-b88f-9976189c3c7d",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "סתיו טוריאל",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 63,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.1
+      }
+    },
+    {
+      "playerId": "3852f187-46f1-4b69-98b5-8c5929559aee",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "צ'יקו",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 33,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.2
+      }
+    },
+    {
+      "playerId": "3d0920a0-27b3-4d71-9137-c64857007639",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "אסף צור",
+      "roleGroup": "Goalkeeper",
+      "positionName": "Goalkeeper",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "3e45f8bd-607b-40c4-b6c8-935dec1ba2a2",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "עמרי אלטמן",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 12,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.4
+      }
+    },
+    {
+      "playerId": "458dd54c-09b5-49aa-a8b8-1e1062ea2987",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "אל ים קנצפולסקי",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 27,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 5.9
+      }
+    },
+    {
+      "playerId": "52dacd81-dc4a-4b4f-b4ed-4b986de0a3db",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "מרקוס קוקו",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.4
+      }
+    },
+    {
+      "playerId": "5543a38c-07a5-4492-bc48-a04cb5e7858c",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "אנאס מחמיד",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 12,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "71e025dc-0430-481f-b463-0a646b0381b4",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "דוגלאס אווסו",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 34,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.4
+      }
+    },
+    {
+      "playerId": "916e93d4-822c-4a23-83ab-558dd2144593",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "לוקאס פלקאו",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 78,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "a9651e3f-3413-4a5f-8868-6cfa513419bc",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "אנדריאן קרייב",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 63,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "d4125c24-21a2-4c5a-bcb4-14aaeb4f0863",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "יאניק ללינדאל",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.2
+      }
+    },
+    {
+      "playerId": "d836ba72-edd3-4af4-a136-6d9337584c16",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "פרננד מאיימבו",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.1
+      }
+    },
+    {
+      "playerId": "d8da6bfc-11eb-4845-b1d7-9e6bfd6b6f23",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "דניאל דאפה",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 78,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "e316d5b8-0743-42e4-8d67-722a2d6ca8a6",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "עמית למקין",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 27,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "e3db24c8-d9ce-4c50-acb5-8fae0c04753d",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "טל ארצ ל",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 56,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.3
+      }
+    },
+    {
+      "playerId": "fd941459-5b93-4369-86a1-ce72af7cff81",
+      "teamId": "63150a5c-d5cb-4a07-85cc-15853457e0b0",
+      "nameHe": "רועי אלקוקין",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.6
+      }
+    },
+    {
+      "playerId": "1bc85704-3d11-459f-b5b7-70bb294cbef5",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "יהונתן עוזר",
+      "roleGroup": "Goalkeeper",
+      "positionName": "Goalkeeper",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.3
+      }
+    },
+    {
+      "playerId": "289b97be-4022-42f1-b1e5-3769745f0d2e",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "נאנא אנטווי",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 8.1
+      }
+    },
+    {
+      "playerId": "3b4d6467-6a31-4794-b1dd-295f3a247e11",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "דניאל וורקו",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 65,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.6
+      }
+    },
+    {
+      "playerId": "6cfdf94a-9dc8-4ab4-8f89-2f90922d581f",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "זיו בן שימול",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 25,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "86a40770-aa8b-42ad-8e29-d0cc91aebc1f",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "ג'ונבוסקו קאלו",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 64,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.9
+      }
+    },
+    {
+      "playerId": "876ca1c0-5370-4713-9996-e5c63b5545ea",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "נועם מוצ'ה",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 58,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.6
+      }
+    },
+    {
+      "playerId": "96ccd578-7aaa-4826-be5c-0adf707cef7e",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "אורי עזו",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 84,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "9a848bce-6032-43b7-a36c-4727ee05b6a5",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "טימוטי מוזי",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.5
+      }
+    },
+    {
+      "playerId": "a7358b9f-3750-4917-a5a6-1b02b562e9e7",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "שון וייסמן",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 32,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "a9d814e8-0166-40a7-97b7-8a36ffa7ff6e",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "יוג'ין אנסה",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 33,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 7
+      }
+    },
+    {
+      "playerId": "b7d42ab2-008d-451c-a8c7-133c06db07cb",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "עומר אצילי",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 57,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.7
+      }
+    },
+    {
+      "playerId": "c2d19482-7742-4aea-87e5-12cb5a890296",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "לוקה גאדראני",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.1
+      }
+    },
+    {
+      "playerId": "c475c4d5-147e-47f5-8ae9-f3a326ba77a7",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "תומר יוספי",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 26,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 7.5
+      }
+    },
+    {
+      "playerId": "d186376d-612c-49d9-b161-514c4b20143c",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "בריאן קארבאלי",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.9
+      }
+    },
+    {
+      "playerId": "d2428217-a4af-45ae-904d-fcbdf508b8bc",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "עדי יונה",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 6,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "fdfcf913-ded2-4120-8d1c-fd872a2cadba",
+      "teamId": "9cc12c58-fc31-47e8-a7d6-0217b90a4cf3",
+      "nameHe": "בוריס אינו",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.7
+      }
+    }
+  ],
+  "playerRecaps": [
+    {
+      "playerId": "36f57796-5c66-49ef-b88f-9976189c3c7d",
+      "nameHe": "סתיו טוריאל",
+      "text": "בבעיטה היחידה שלו שלח כדור חופשי מעל המשקוף."
+    },
+    {
+      "playerId": "3852f187-46f1-4b69-98b5-8c5929559aee",
+      "nameHe": "צ'יקו",
+      "text": "עד ההרחקה דייק בתשע מ־11 המסירות שלו."
+    },
+    {
+      "playerId": "3d0920a0-27b3-4d71-9137-c64857007639",
+      "nameHe": "אסף צור",
+      "text": "עצר חמש בעיטות, בהן הבעיטה של קאלו מתוך הרחבה."
+    },
+    {
+      "playerId": "3e45f8bd-607b-40c4-b6c8-935dec1ba2a2",
+      "nameHe": "עמרי אלטמן",
+      "text": "ניצח רק באחד מארבעת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "458dd54c-09b5-49aa-a8b8-1e1062ea2987",
+      "nameHe": "אל ים קנצפולסקי",
+      "text": "כמעט השווה בתוספת הזמן בבעיטה היחידה שלו במשחק."
+    },
+    {
+      "playerId": "52dacd81-dc4a-4b4f-b4ed-4b986de0a3db",
+      "nameHe": "מרקוס קוקו",
+      "text": "ניצח ב־11 מ־19 המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "5543a38c-07a5-4492-bc48-a04cb5e7858c",
+      "nameHe": "אנאס מחאמיד",
+      "text": "ב־12 דקות בחוד נגע בכדור שלוש פעמים בלבד והשלים שתי מסירות."
+    },
+    {
+      "playerId": "71e025dc-0430-481f-b463-0a646b0381b4",
+      "nameHe": "דגלאס אווסו",
+      "text": "אף אחת משלוש ההגבהות שלו לא הגיעה לשחקן של הפועל."
+    },
+    {
+      "playerId": "916e93d4-822c-4a23-83ab-558dd2144593",
+      "nameHe": "לוקאס פלקאו",
+      "text": "ניצח בשמונה מ־12 המאבקים שניהל על הקרקע."
+    },
+    {
+      "playerId": "a9651e3f-3413-4a5f-8868-6cfa513419bc",
+      "nameHe": "אנדריאן קרייב",
+      "text": "ניצח בשניים מארבעת המאבקים שלו באוויר."
+    },
+    {
+      "playerId": "d4125c24-21a2-4c5a-bcb4-14aaeb4f0863",
+      "nameHe": "יאניק ללינדאל",
+      "text": "יירט שלוש מסירות וניצח בשלושה מארבעת התיקולים שלו."
+    },
+    {
+      "playerId": "d836ba72-edd3-4af4-a136-6d9337584c16",
+      "nameHe": "פרננד מאיימבו",
+      "text": "הרחיק ארבעה כדורים ובתוספת הזמן הוריד בראש לקנצפולסקי בתוך הרחבה."
+    },
+    {
+      "playerId": "d8da6bfc-11eb-4845-b1d7-9e6bfd6b6f23",
+      "nameHe": "דניאל דאפה",
+      "text": "ניצח רק בשלושה מעשרת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "e316d5b8-0743-42e4-8d67-722a2d6ca8a6",
+      "nameHe": "עמית למקין",
+      "text": "בשתי ההגבהות שלו לא הצליח למצוא שחקן של הפועל."
+    },
+    {
+      "playerId": "e3db24c8-d9ce-4c50-acb5-8fae0c04753d",
+      "nameHe": "טל ארצ'ל",
+      "text": "עלה מהספסל וניצח בשני מאבקי האוויר שלו."
+    },
+    {
+      "playerId": "fd941459-5b93-4369-86a1-ce72af7cff81",
+      "nameHe": "רועי אלקוקין",
+      "text": "חילץ עשרה כדורים וניצח בחמישה תיקולים."
+    },
+    {
+      "playerId": "1bc85704-3d11-459f-b5b7-70bb294cbef5",
+      "nameHe": "יהונתן עוזר",
+      "text": "את הבעיטה היחידה שהגיעה למסגרת שלו הדף בתוספת הזמן מול קנצפולסקי."
+    },
+    {
+      "playerId": "289b97be-4022-42f1-b1e5-3769745f0d2e",
+      "nameHe": "נאנא אנטווי",
+      "text": "כבש את שער הניצחון וגם סידר לחבריו שתי בעיטות."
+    },
+    {
+      "playerId": "3b4d6467-6a31-4794-b1dd-295f3a247e11",
+      "nameHe": "דניאל וורקו",
+      "text": "בעט החוצה בפתיחה ובמחצית השנייה נעצר אצל צור."
+    },
+    {
+      "playerId": "6cfdf94a-9dc8-4ab4-8f89-2f90922d581f",
+      "nameHe": "זיו בן שימול",
+      "text": "עלה מהספסל ודייק ב־16 מ־17 המסירות שלו."
+    },
+    {
+      "playerId": "86a40770-aa8b-42ad-8e29-d0cc91aebc1f",
+      "nameHe": "ג'ונבוסקו קאלו",
+      "text": "בעט מחוץ לרחבה והחטיא את המסגרת, וכשבעט מתוך הרחבה נעצר אצל צור."
+    },
+    {
+      "playerId": "876ca1c0-5370-4713-9996-e5c63b5545ea",
+      "nameHe": "נועם מוצ'ה",
+      "text": "ניצח בשני התיקולים שלו וחילץ כדור בשליש האחרון של המגרש."
+    },
+    {
+      "playerId": "96ccd578-7aaa-4826-be5c-0adf707cef7e",
+      "nameHe": "אורי עזו",
+      "text": "מסר שלוש מסירות מפתח ודייק בשתי הגבהות."
+    },
+    {
+      "playerId": "9a848bce-6032-43b7-a36c-4727ee05b6a5",
+      "nameHe": "טימוטי מוזי",
+      "text": "חילץ שבעה כדורים וסידר לחבריו שלוש בעיטות."
+    },
+    {
+      "playerId": "a7358b9f-3750-4917-a5a6-1b02b562e9e7",
+      "nameHe": "שון וייסמן",
+      "text": "ב־32 דקות בחוד נגע בכדור שבע פעמים ולא בעט לשער."
+    },
+    {
+      "playerId": "a9d814e8-0166-40a7-97b7-8a36ffa7ff6e",
+      "nameHe": "יוג'ין אנסה",
+      "text": "במסירת המפתח היחידה שלו סידר לעזו את המצב הטוב ביותר של בית\"ר."
+    },
+    {
+      "playerId": "b7d42ab2-008d-451c-a8c7-133c06db07cb",
+      "nameHe": "עומר אצילי",
+      "text": "בעט שלוש פעמים מחוץ לרחבה ורק פעם אחת אילץ את צור להתערב."
+    },
+    {
+      "playerId": "c2d19482-7742-4aea-87e5-12cb5a890296",
+      "nameHe": "לוקה גאדראני",
+      "text": "הבלם דייק ב־69 מ־73 המסירות שלו."
+    },
+    {
+      "playerId": "c475c4d5-147e-47f5-8ae9-f3a326ba77a7",
+      "nameHe": "תומר יוספי",
+      "text": "עלה מהספסל, בישל לאנטווי את שער הניצחון ובעט פעמיים בעצמו."
+    },
+    {
+      "playerId": "d186376d-612c-49d9-b161-514c4b20143c",
+      "nameHe": "בריאן קארבאלי",
+      "text": "הרחיק שמונה כדורים וניצח בשלושה מאבקי אוויר."
+    },
+    {
+      "playerId": "d2428217-a4af-45ae-904d-fcbdf508b8bc",
+      "nameHe": "עדי יונה",
+      "text": "בשש דקות על המגרש בעט פעם אחת והחטיא את המסגרת."
+    },
+    {
+      "playerId": "fdfcf913-ded2-4120-8d1c-fd872a2cadba",
+      "nameHe": "בוריס אינו",
+      "text": "שחקני הפועל חסמו את כל שלוש הבעיטות שלו."
+    }
+  ],
+  "analysisPlan": {
+    "graphics": [
+      {
+        "type": "drawing",
+        "id": "red-card-volume",
+        "titleHe": "בית״ר בעטה יותר גם לפני ההרחקה",
+        "subtitleHe": "הפועל שיחקה בעשרה שחקנים יותר ממחצית המשחק. העמודות מציגות את סך הבעיטות בכל פרק זמן.",
+        "placementInsightId": "game_state_distortion",
+        "drawing": {
+          "width": 480,
+          "height": 390,
+          "altHe": "עד ההרחקה של צ׳יקו בית״ר בעטה חמש פעמים והפועל פעם אחת. מההרחקה ועד הסיום בית״ר בעטה עוד שמונה עשרה פעמים והפועל עוד פעמיים.",
+          "marks": [
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 40,
+                "fontSize": 21,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "עד ההרחקה של צ׳יקו בדקה ה־33"
+            ],
+            [
+              "line",
+              {
+                "x1": 65,
+                "y1": 151,
+                "x2": 335,
+                "y2": 151,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 460,
+                "y": 84,
+                "fontSize": 15,
+                "fill": "#8a6500",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "בית״ר"
+            ],
+            [
+              "rect",
+              {
+                "x": 65,
+                "y": 68,
+                "width": 67.5,
+                "height": 25,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 383,
+                "y": 86,
+                "fontSize": 14,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "5 בעיטות"
+            ],
+            [
+              "text",
+              {
+                "x": 460,
+                "y": 127,
+                "fontSize": 15,
+                "fill": "#b33149",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "הפועל"
+            ],
+            [
+              "rect",
+              {
+                "x": 65,
+                "y": 111,
+                "width": 13.5,
+                "height": 25,
+                "fill": "#b33149"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 383,
+                "y": 129,
+                "fontSize": 14,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "בעיטה אחת"
+            ],
+            [
+              "text",
+              {
+                "x": 65,
+                "y": 172,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "0"
+            ],
+            [
+              "text",
+              {
+                "x": 132.5,
+                "y": 172,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "5"
+            ],
+            [
+              "text",
+              {
+                "x": 200,
+                "y": 172,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "10"
+            ],
+            [
+              "text",
+              {
+                "x": 267.5,
+                "y": 172,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "15"
+            ],
+            [
+              "text",
+              {
+                "x": 335,
+                "y": 172,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "20"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 210,
+                "fontSize": 21,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "מההרחקה ועד הסיום"
+            ],
+            [
+              "line",
+              {
+                "x1": 65,
+                "y1": 321,
+                "x2": 335,
+                "y2": 321,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 460,
+                "y": 254,
+                "fontSize": 15,
+                "fill": "#8a6500",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "בית״ר"
+            ],
+            [
+              "rect",
+              {
+                "x": 65,
+                "y": 238,
+                "width": 243,
+                "height": 25,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 383,
+                "y": 256,
+                "fontSize": 14,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "18 בעיטות"
+            ],
+            [
+              "text",
+              {
+                "x": 460,
+                "y": 297,
+                "fontSize": 15,
+                "fill": "#b33149",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "הפועל"
+            ],
+            [
+              "rect",
+              {
+                "x": 65,
+                "y": 281,
+                "width": 27,
+                "height": 25,
+                "fill": "#b33149"
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 383,
+                "y": 299,
+                "fontSize": 14,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "2 בעיטות"
+            ],
+            [
+              "text",
+              {
+                "x": 65,
+                "y": 342,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "0"
+            ],
+            [
+              "text",
+              {
+                "x": 132.5,
+                "y": 342,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "5"
+            ],
+            [
+              "text",
+              {
+                "x": 200,
+                "y": 342,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "10"
+            ],
+            [
+              "text",
+              {
+                "x": 267.5,
+                "y": 342,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "15"
+            ],
+            [
+              "text",
+              {
+                "x": 335,
+                "y": 342,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "20"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 365,
+                "fontSize": 15,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "מספר הבעיטות בכל פרק זמן"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "drawing",
+        "id": "shot-quality",
+        "titleHe": "קנצפולסקי הגיע למצב הטוב במשחק",
+        "subtitleHe": "ככל שהעיגול ימינה יותר, הסיכוי לכבוש היה גבוה יותר",
+        "placementInsightId": "chance_creation_mechanism",
+        "drawing": {
+          "width": 480,
+          "height": 440,
+          "altHe": "כל עיגול מסמן בעיטה. הבעיטה של קנצפולסקי בתוספת הזמן הייתה שווה 0.24 שערים צפויים. אפילו הבעיטה של עזו, מהמצב הטוב ביותר של בית״ר, הייתה שווה רק 0.15 שערים צפויים.",
+          "marks": [
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 25,
+                "fontSize": 15,
+                "fill": "#15372b",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "כל עיגול מסמן בעיטה אחת"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 70,
+                "fontSize": 19,
+                "fill": "#8a6500",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "בית״ר ירושלים · 23 בעיטות"
+            ],
+            [
+              "line",
+              {
+                "x1": 50,
+                "y1": 198,
+                "x2": 430,
+                "y2": 198,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 171.60000000000002,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 110.80000000000001,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 95.6,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 141.2,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 126,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 80.4,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 171.60000000000002,
+                "cy": 155,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 65.2,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 80.4,
+                "cy": 155,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 110.80000000000001,
+                "cy": 155,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 80.4,
+                "cy": 140,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 95.6,
+                "cy": 155,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 80.4,
+                "cy": 125,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 202,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 110.80000000000001,
+                "cy": 140,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 262.8,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 110.80000000000001,
+                "cy": 125,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 110.80000000000001,
+                "cy": 110,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 141.2,
+                "cy": 155,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 278,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 186.79999999999998,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 217.2,
+                "cy": 170,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 141.2,
+                "cy": 140,
+                "r": 6,
+                "fill": "#8a6500"
+              }
+            ],
+            [
+              "line",
+              {
+                "x1": 50,
+                "y1": 198,
+                "x2": 50,
+                "y2": 203,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 50,
+                "y": 220,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.00"
+            ],
+            [
+              "line",
+              {
+                "x1": 126,
+                "y1": 198,
+                "x2": 126,
+                "y2": 203,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 126,
+                "y": 220,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.05"
+            ],
+            [
+              "line",
+              {
+                "x1": 202,
+                "y1": 198,
+                "x2": 202,
+                "y2": 203,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 202,
+                "y": 220,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.10"
+            ],
+            [
+              "line",
+              {
+                "x1": 278,
+                "y1": 198,
+                "x2": 278,
+                "y2": 203,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 278,
+                "y": 220,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.15"
+            ],
+            [
+              "line",
+              {
+                "x1": 354,
+                "y1": 198,
+                "x2": 354,
+                "y2": 203,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 354,
+                "y": 220,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.20"
+            ],
+            [
+              "line",
+              {
+                "x1": 430,
+                "y1": 198,
+                "x2": 430,
+                "y2": 203,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 430,
+                "y": 220,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.25"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 275,
+                "fontSize": 19,
+                "fill": "#b33149",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "הפועל תל אביב · 3 בעיטות"
+            ],
+            [
+              "line",
+              {
+                "x1": 50,
+                "y1": 338,
+                "x2": 430,
+                "y2": 338,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 110.80000000000001,
+                "cy": 310,
+                "r": 6,
+                "fill": "#b33149"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 95.6,
+                "cy": 310,
+                "r": 6,
+                "fill": "#b33149"
+              }
+            ],
+            [
+              "circle",
+              {
+                "cx": 414.8,
+                "cy": 310,
+                "r": 6,
+                "fill": "#b33149"
+              }
+            ],
+            [
+              "line",
+              {
+                "x1": 50,
+                "y1": 338,
+                "x2": 50,
+                "y2": 343,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 50,
+                "y": 360,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.00"
+            ],
+            [
+              "line",
+              {
+                "x1": 126,
+                "y1": 338,
+                "x2": 126,
+                "y2": 343,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 126,
+                "y": 360,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.05"
+            ],
+            [
+              "line",
+              {
+                "x1": 202,
+                "y1": 338,
+                "x2": 202,
+                "y2": 343,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 202,
+                "y": 360,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.10"
+            ],
+            [
+              "line",
+              {
+                "x1": 278,
+                "y1": 338,
+                "x2": 278,
+                "y2": 343,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 278,
+                "y": 360,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.15"
+            ],
+            [
+              "line",
+              {
+                "x1": 354,
+                "y1": 338,
+                "x2": 354,
+                "y2": 343,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 354,
+                "y": 360,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.20"
+            ],
+            [
+              "line",
+              {
+                "x1": 430,
+                "y1": 338,
+                "x2": 430,
+                "y2": 343,
+                "stroke": "#4f685e",
+                "strokeWidth": 1
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 430,
+                "y": 360,
+                "fontSize": 13,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "ltr"
+              },
+              "0.25"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 242,
+                "fontSize": 14,
+                "fill": "#4f685e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "שערים צפויים לכל בעיטה (xG)"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 390,
+                "fontSize": 17,
+                "fill": "#b33149",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "קנצפולסקי בתוספת הזמן · ‎0.24 xG‎"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 414,
+                "fontSize": 17,
+                "fill": "#8a6500",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "עזו בדקה ה־78 · ‎0.15 xG‎"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "factCheck": {
+    "status": "passed",
+    "checkedAt": "2026-12-15T17:09:21.262Z",
+    "evidenceCount": 75,
+    "claimCount": 48,
+    "checks": [
+      {
+        "id": "match-ended",
+        "status": "passed"
+      },
+      {
+        "id": "score-vs-events",
+        "status": "passed",
+        "label": "התוצאה תואמת לאירועי השערים",
+        "detail": "1:0 באירועים"
+      },
+      {
+        "id": "score-vs-players",
+        "status": "passed"
+      },
+      {
+        "id": "shots-home",
+        "status": "passed"
+      },
+      {
+        "id": "shots-away",
+        "status": "passed"
+      },
+      {
+        "id": "target-home",
+        "status": "passed"
+      },
+      {
+        "id": "target-away",
+        "status": "passed"
+      },
+      {
+        "id": "xg-home",
+        "status": "passed"
+      },
+      {
+        "id": "xg-away",
+        "status": "passed"
+      },
+      {
+        "id": "player-goal-events",
+        "status": "passed"
+      },
+      {
+        "id": "flow-shot-total",
+        "status": "passed"
+      },
+      {
+        "id": "timeline-goals",
+        "status": "passed"
+      },
+      {
+        "id": "heatmap-coverage",
+        "status": "passed"
+      },
+      {
+        "id": "history-order",
+        "status": "passed"
+      },
+      {
+        "id": "historical-player-volume",
+        "status": "passed"
+      },
+      {
+        "id": "hebrew-copy-lint",
+        "status": "passed"
+      },
+      {
+        "id": "role-separated-language-review",
+        "status": "passed"
+      },
+      {
+        "id": "editorial-review",
+        "status": "passed",
+        "label": "הנוסח עבר בקרת עברית, בהירות ורצף",
+        "detail": "הנוסח נבדק בעברית, בעובדות וברצף הסיפור."
+      },
+      {
+        "id": "quality-review",
+        "status": "passed"
+      },
+      {
+        "id": "analysis-plan",
+        "status": "passed",
+        "label": "האנליסט בחר תזה, תובנות והשמטות תקינות",
+        "detail": "3 תובנות ו-5 קטגוריות שהושמטו"
+      },
+      {
+        "id": "plan-followed",
+        "status": "passed"
+      },
+      {
+        "id": "game-state-story",
+        "status": "passed",
+        "label": "מצב המשחק מקבל משקל לפני המספרים המצטברים",
+        "detail": "לא זוהה עיוות מהותי בסכומי הבעיטות"
+      },
+      {
+        "id": "explanatory-depth",
+        "status": "passed"
+      },
+      {
+        "id": "historical-audit",
+        "status": "passed"
+      },
+      {
+        "id": "number-discipline",
+        "status": "passed",
+        "label": "המספרים תומכים בסיפור ואינם מחליפים אותו",
+        "detail": "מספרים בפסקאות: 3, 1, 1, 2, 2, 1, 0, 1, 2, 2"
+      },
+      {
+        "id": "takeaways-summarize",
+        "status": "passed"
+      },
+      {
+        "id": "summary-player-grounding",
+        "status": "passed"
+      },
+      {
+        "id": "summary-tactical-grounding",
+        "status": "passed"
+      },
+      {
+        "id": "quality-label-definition",
+        "status": "passed"
+      },
+      {
+        "id": "graphic-plan",
+        "status": "passed",
+        "label": "הגרפיקות נבחרו עבור תובנות ושחקנים קיימים",
+        "detail": "2 גרפיקות מתוכננות"
+      },
+      {
+        "id": "structured-evidence-context",
+        "status": "passed"
+      },
+      {
+        "id": "article-tags",
+        "status": "passed"
+      },
+      {
+        "id": "evidence-links",
+        "status": "passed"
+      },
+      {
+        "id": "numeric-claims",
+        "status": "passed",
+        "label": "כל המספרים בטקסט נתמכים",
+        "detail": "לא נמצאו מספרים לא מבוססים"
+      },
+      {
+        "id": "match-player-recaps",
+        "status": "passed"
+      },
+      {
+        "id": "story-contract",
+        "status": "passed"
+      }
+    ]
+  },
+  "readerHash": "2dd4b287cf7ce460d31f092e2bf21f422b147ce2a79f6c3625c938a716c0d7ea"
+}
