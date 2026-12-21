@@ -1,0 +1,1411 @@
+{
+  "slug": "hapoel-ramat-gan-giv-atayim-at-hapoel-be-er-sheva-2026-12-20",
+  "kind": "match_review",
+  "language": "he",
+  "status": "published",
+  "publishedAt": "2026-12-21T10:22:24.263Z",
+  "aiDisclosure": "גילוי נאות: הכתבה נוצרה בעזרת בינה מלאכותית על בסיס נתוני כדורדאטה. הנתונים והטענות המספריות עברו בדיקות אוטומטיות לפני הפרסום.",
+  "match": {
+    "matchId": "4f3762fa-55c5-4db0-b81c-397a078d1181",
+    "seasonId": "0d341d85-0851-471a-bd8d-cde7d9900428",
+    "roundId": "d1df7330-9bde-44f3-9bfe-503301564441",
+    "competitionId": "751dfa60-8e4e-40d2-abd2-21975fe82c0b",
+    "competitionNameHe": "ליגת העל",
+    "scheduledAt": "2026-12-20T18:15:00+00:00",
+    "roundNumber": 15
+  },
+  "approval": {
+    "status": "approved",
+    "approvedAt": "2026-12-21T10:22:24.263Z"
+  },
+  "generation": {
+    "pipelineVersion": "match-review-v23",
+    "mode": "codex_skill",
+    "model": "gpt-6.3-astra",
+    "reasoningEffort": "high"
+  },
+  "authorship": {
+    "analystAgentId": "bfc6c2640ac9214a60e95ef5be6256d5d085851c8936ed6fb8515dfb154e6252",
+    "writerAgentId": "69d7df1b91095806fae339d3e5860e2844413d53b349ae9fe2e089db8173bac4",
+    "editorAgentId": "d02fbc09cd0dac1355b373fe9abc091b9ff11e7053bccad601d778093d4f079a",
+    "reviewerAgentId": "e24003344e1ce0533823b11c5e5da8912ce006506086347da1b4461e77e90bf5"
+  },
+  "editorialReview": {
+    "mode": "codex_skill_editor",
+    "status": "passed",
+    "finalHash": "9b3df10af78b87a75599ff33d2d79f2f26ef39f2f24ed997d2c0da1f8cbdd3d6"
+  },
+  "qualityReview": {
+    "mode": "codex_skill_quality_gate",
+    "status": "passed",
+    "checks": {
+      "naturalHebrew": true,
+      "footballHebrew": true,
+      "numericClarity": true,
+      "cohesiveNarrative": true,
+      "storyValue": true,
+      "numberDiscipline": true,
+      "highVolumeComparisonsOnly": true,
+      "evidenceFaithfulness": true,
+      "gameStateContext": true,
+      "graphicRelevance": true,
+      "explanatoryDepth": true,
+      "playerRoleAttribution": true,
+      "historicalAuditComplete": true
+    },
+    "issues": [],
+    "reviewedHash": "9b3df10af78b87a75599ff33d2d79f2f26ef39f2f24ed997d2c0da1f8cbdd3d6"
+  },
+  "tags": [
+    {
+      "id": "team:7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "label": "הפועל באר שבע",
+      "kind": "team"
+    },
+    {
+      "id": "team:abb115a3-073f-4637-b28c-39b1321e72ef",
+      "label": "הפועל רמת גן",
+      "kind": "team"
+    },
+    {
+      "id": "player:78e7504f-0174-4e3b-947f-f3c5ffa4b2c0",
+      "label": "ניב יהושע",
+      "kind": "player"
+    },
+    {
+      "id": "player:8aab3bf6-1b8c-465f-b90f-ac5526585806",
+      "label": "אמיר גנאח",
+      "kind": "player"
+    },
+    {
+      "id": "player:af265194-72fe-424f-9476-dcef1229b67b",
+      "label": "איגור זלטאנוביץ",
+      "kind": "player"
+    },
+    {
+      "id": "player:bff9e1eb-6d91-469b-a6bd-a874bf77ae2d",
+      "label": "אדריאן אוגריסה",
+      "kind": "player"
+    },
+    {
+      "id": "player:d7e43347-aff0-4882-b0ca-5e481b36b49e",
+      "label": "פורסון אמנקווה",
+      "kind": "player"
+    },
+    {
+      "id": "player:0a0b4c64-0938-4cae-93f3-200334a74eda",
+      "label": "משה סמל",
+      "kind": "player"
+    },
+    {
+      "id": "player:2a145a4b-bbce-4100-a006-1f0e36d40f3e",
+      "label": "דוד אסנקה",
+      "kind": "player"
+    },
+    {
+      "id": "player:77672927-8e93-4a2b-8fb7-c6b11676e606",
+      "label": "לואן קמפוס",
+      "kind": "player"
+    },
+    {
+      "id": "player:be67689d-35b8-4a89-b155-d43c3681c088",
+      "label": "עמית רייף",
+      "kind": "player"
+    },
+    {
+      "id": "topic:match-summary",
+      "label": "סיכום משחק",
+      "kind": "topic"
+    }
+  ],
+  "editorial": {
+    "headline": "כמה קרובה באמת הייתה באר שבע לשוויון מול רמת גן?",
+    "dek": "הפועל רמת גן חזרה מפיגור וניצחה 1:3 בטרנר. הפועל באר שבע החזיקה בכדור 72 אחוז מהזמן, אבל שבע מ־15 הבעיטות שלה הגיעו מהדקה ה־76 ואילך, כשכבר פיגרה בשני שערים. לואן קמפוס בעט רק פעם אחת, החמיץ ובכל זאת סידר לרמת גן את השער שסגר את המשחק.",
+    "conclusion": "זלטאנוביץ׳ ואוגריסה החמיצו הזדמנויות להחזיר את באר שבע למשחק. אבל כשהיה חסר לה רק שער אחד כדי להשוות, זלטאנוביץ׳ לא בעט כלל ואוגריסה בעט פעם אחת ונבלם. קמפוס, שהחמיץ בעצמו בשוויון, לא נזקק לעוד בעיטה כדי להכריע את המשחק. הוא מסר לסמל.",
+    "sections": [
+      {
+        "heading": "קמפוס כמעט השלים את המהפך עוד לפני הטעות של דיופ",
+        "insightIds": [
+          "decisive_match_window"
+        ],
+        "paragraphs": [
+          {
+            "text": "בדקה ה־26, שתי דקות אחרי שהפועל רמת גן השוותה, לואן קמפוס בעט בשמאל ממרכז הרחבה והחמיץ. הפועל באר שבע בעטה 15 פעמים בטרנר. אפילו פעם אחת היא לא הגיעה למצב נוח כמו זה של קמפוס."
+          },
+          {
+            "text": "רמת גן הגיעה לטרנר אחרי שלושה משחקי ליגה בלי שער. את הבצורת היא שברה במתפרצת, כשדוד אסנקה בישל לסרג׳אן מיאילוביץ׳ את שער השוויון. רגע לפני ההפסקה ניצל אסנקה איבוד של ג׳יבריל דיופ וכבש בעצמו. עכשיו באר שבע הייתה זו שחיפשה את השוויון."
+          }
+        ]
+      },
+      {
+        "heading": "חילוף משולש ורבע שעה בלי בעיטה",
+        "insightIds": [
+          "progression_without_quality"
+        ],
+        "paragraphs": [
+          {
+            "text": "מסאי דגו סיפר אחרי המשחק שתרגל עם שחקני רמת גן איך להישאר קרובים לשחקני המטרה של באר שבע. בהפסקה ביצע רן קוז׳וך חילוף משולש ושלח את אדריאן אוגריסה לשחק לצד איגור זלטאנוביץ׳. גם עם שני החלוצים חיכתה באר שבע עד הדקה ה־61 לבעיטה הראשונה שלה במחצית. אוגריסה בעט ונבלם."
+          },
+          {
+            "text": "עד הדקה ה־75 בעטה באר שבע עוד פעמיים, ובשני המקרים ניב יהושע ניסה להכניע את עמית רייף מחוץ לרחבה. שלוש הבעיטות של באר שבע מאז ההפסקה היו שוות יחד 0.12 שערים צפויים. בדקה ה־74 קמפוס מצא במתפרצת את משה סמל, והמחליף כבש את השלישי ממצב שהיה שווה לבדו 0.48 שערים צפויים."
+          }
+        ]
+      },
+      {
+        "heading": "מתי מצאה באר שבע את החלוצים במרכז הרחבה?",
+        "insightIds": [
+          "chance_creation_mechanism"
+        ],
+        "paragraphs": [
+          {
+            "text": "מי שקיבל את ההזדמנות הטובה ביותר של באר שבע היה דווקא קשר. בדקה השלישית הגביה אמיר גנאח למרכז הרחבה ופורסון אמנקווה כבש מקרוב. איגור זלטאנוביץ׳ נגח מאותו אזור שלוש פעמים, פעם בשוויון ופעמיים כשרמת גן כבר הובילה בשני שערים."
+          },
+          {
+            "text": "בדקה ה־85 זלטאנוביץ׳ נשאר חופשי ונגח החוצה. כעבור שתי דקות גם אוגריסה נגח ממרכז הרחבה, ורייף עצר. אלה היו שתי ההזדמנויות הטובות ביותר של צמד החלוצים, ושתיהן הגיעו כשבאר שבע כבר נזקקה לשני שערים כדי להשוות."
+          },
+          {
+            "text": "הקשרים של רמת גן מסרו חמש משש מסירות המפתח של הקבוצה וכבשו את כל השערים. דוד אסנקה גם בישל את השוויון וגם כבש את שער היתרון. וכשקמפוס מצא את סמל מול השער, שוב היה זה קשר שסיים את המתפרצת."
+          }
+        ]
+      }
+    ],
+    "takeaways": [
+      {
+        "text": "עוד בשוויון החמיץ קמפוס ממצב נוח יותר מכל מצב של באר שבע במשחק."
+      },
+      {
+        "text": "גם אחרי שקוז׳וך הכניס את אוגריסה, באר שבע לא בעטה ברבע השעה הראשונה של המחצית השנייה."
+      },
+      {
+        "text": "זלטאנוביץ׳ ואוגריסה הגיעו לנגיחות הטובות שלהם רק אחרי השער של סמל."
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "הפועל באר שבע",
+      "score": 1,
+      "color": "#FF0000",
+      "logoUrl": "https://imagecache.365scores.com/image/upload/f_png,w_128,h_128,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v3/Competitors/579",
+      "stats": {
+        "team_total_shots": 15,
+        "team_expected_goals": 1.19,
+        "team_big_chances_created": 2
+      }
+    },
+    "away": {
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "הפועל רמת גן",
+      "score": 3,
+      "color": "#FF0000",
+      "logoUrl": "https://imagecache.365scores.com/image/upload/f_png,w_128,h_128,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/v3/Competitors/574",
+      "stats": {
+        "team_total_shots": 9,
+        "team_expected_goals": 1.6,
+        "team_big_chances_created": 3
+      }
+    }
+  },
+  "players": [
+    {
+      "playerId": "35118fc3-fbe3-40af-9053-71062b405d10",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "ג'יבריל דיופ",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 45,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6
+      }
+    },
+    {
+      "playerId": "3ff1c2f3-69ab-4e49-9c09-72772d787a4a",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "חמודי כנעאן",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 28,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.6
+      }
+    },
+    {
+      "playerId": "5291cd18-c526-4295-8439-601105895513",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "זאהי אחמד",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 45,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.9
+      }
+    },
+    {
+      "playerId": "52ade9a5-c4ec-4663-8e87-1649e8268c54",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "יוני סטויאנוב",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 11,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "6e3cc6d6-4f4e-4db2-a9b3-cf3b64489f09",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "אליאל פרץ",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 45,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.7
+      }
+    },
+    {
+      "playerId": "78e7504f-0174-4e3b-947f-f3c5ffa4b2c0",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "ניב יהושע",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.4
+      }
+    },
+    {
+      "playerId": "8aab3bf6-1b8c-465f-b90f-ac5526585806",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "אמיר גנאח",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.6
+      }
+    },
+    {
+      "playerId": "a3402742-2e17-4a58-98ad-12efeaf77070",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "גיא מזרחי",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.1
+      }
+    },
+    {
+      "playerId": "af265194-72fe-424f-9476-dcef1229b67b",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "איגור זלטאנוביץ",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.1
+      }
+    },
+    {
+      "playerId": "bff9e1eb-6d91-469b-a6bd-a874bf77ae2d",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "אדריאן אוגריסה",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 45,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.3
+      }
+    },
+    {
+      "playerId": "d05aa073-c2a2-45cf-8190-257582363642",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "איתי רוטמן",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 45,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "d080d642-e45f-49f1-b067-f671c16d1dd1",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "מוחמד אבו רומי",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 45,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.3
+      }
+    },
+    {
+      "playerId": "d413b0ed-f2ae-48d9-9157-9c41e7d6ea64",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "עידן נחמיאס",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 79,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 4.8
+      }
+    },
+    {
+      "playerId": "d7e43347-aff0-4882-b0ca-5e481b36b49e",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "פורסון אמנקווה",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 62,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.5
+      }
+    },
+    {
+      "playerId": "d8b37462-1e8f-45c2-b055-e97421dd14b9",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "מרקו וולף",
+      "roleGroup": "Goalkeeper",
+      "positionName": "Goalkeeper",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.5
+      }
+    },
+    {
+      "playerId": "eec1ed54-aceb-4d9b-88f1-042fc2c082de",
+      "teamId": "7d320f1f-1d7d-4fc6-a1fb-390cd22436eb",
+      "nameHe": "פדרו אמאדור",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7
+      }
+    },
+    {
+      "playerId": "0a0b4c64-0938-4cae-93f3-200334a74eda",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "משה סמל",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 28,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": 8.1
+      }
+    },
+    {
+      "playerId": "2a145a4b-bbce-4100-a006-1f0e36d40f3e",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "דוד אסנקה",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 8.2
+      }
+    },
+    {
+      "playerId": "35732ca0-64d9-4941-8d74-00718f141dd4",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "תמיר גלזר",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 2,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "3841a6d1-5ca5-4ea3-b0a9-62707e48c41e",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "סרג'אן מיאילוביץ",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 8.3
+      }
+    },
+    {
+      "playerId": "74646705-dcc6-48d6-bde7-a5bc40b17efb",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "נועם שוורץ",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 88,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 5.7
+      }
+    },
+    {
+      "playerId": "77672927-8e93-4a2b-8fb7-c6b11676e606",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "לואן קמפוס",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 82,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.8
+      }
+    },
+    {
+      "playerId": "9432c99f-9c66-40f6-a077-664b42c8b5d0",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "ג'וטה גונסלבס",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "b4388f49-1ad7-4290-a3de-f0983cabe73e",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "עידן ברנס",
+      "roleGroup": "Attacker",
+      "positionName": "Attacker",
+      "minutes": 8,
+      "lineupStatus": "Substitute",
+      "metrics": {
+        "rating_365": null
+      }
+    },
+    {
+      "playerId": "ba124c3f-d4a0-40db-946a-a5e1edc7b585",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "מקסים פלקושצ'נקו",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7.8
+      }
+    },
+    {
+      "playerId": "be67689d-35b8-4a89-b155-d43c3681c088",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "עמית רייף",
+      "roleGroup": "Goalkeeper",
+      "positionName": "Goalkeeper",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    },
+    {
+      "playerId": "c514c36d-3657-4c1a-95ff-953917a5efe0",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "כריסטופר בוניפאסה",
+      "roleGroup": "Midfielder",
+      "positionName": "Midfielder",
+      "minutes": 62,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.3
+      }
+    },
+    {
+      "playerId": "e137dfb3-4640-4f41-aa0e-71935b035eeb",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "פרד איברהים",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 7
+      }
+    },
+    {
+      "playerId": "edf06754-0ac5-4d99-bef0-8a158f617eb3",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "מרסיו סילבה",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.7
+      }
+    },
+    {
+      "playerId": "fcee37cd-c504-450c-8a8b-78f57af32a4f",
+      "teamId": "abb115a3-073f-4637-b28c-39b1321e72ef",
+      "nameHe": "דניאל טישלר",
+      "roleGroup": "Defender",
+      "positionName": "Defender",
+      "minutes": 90,
+      "lineupStatus": "Starting",
+      "metrics": {
+        "rating_365": 6.5
+      }
+    }
+  ],
+  "playerRecaps": [
+    {
+      "playerId": "35118fc3-fbe3-40af-9053-71062b405d10",
+      "nameHe": "ג׳יבריל דיופ",
+      "text": "ניצח בשני המאבקים שלו באוויר, אבל איבוד שלו סידר לאסנקה את שער היתרון של רמת גן."
+    },
+    {
+      "playerId": "3ff1c2f3-69ab-4e49-9c09-72772d787a4a",
+      "nameHe": "חמודי כנעאן",
+      "text": "עלה מהספסל וניצח בארבעה מששת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "5291cd18-c526-4295-8439-601105895513",
+      "nameHe": "זאהי אחמד",
+      "text": "חילץ ארבעה כדורים במחצית הראשונה והוחלף בהפסקה."
+    },
+    {
+      "playerId": "52ade9a5-c4ec-4663-8e87-1649e8268c54",
+      "nameHe": "יוני סטויאנוב",
+      "text": "ב־11 דקות הגביה ארבע פעמים, ואף אחת מההגבהות לא הגיעה לחבר לקבוצה."
+    },
+    {
+      "playerId": "6e3cc6d6-4f4e-4db2-a9b3-cf3b64489f09",
+      "nameHe": "אליאל פרץ",
+      "text": "נכנס בהפסקה ומסר שתי מסירות מפתח."
+    },
+    {
+      "playerId": "78e7504f-0174-4e3b-947f-f3c5ffa4b2c0",
+      "nameHe": "ניב יהושע",
+      "text": "הפסיד בכל ארבעת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "8aab3bf6-1b8c-465f-b90f-ac5526585806",
+      "nameHe": "אמיר גנאח",
+      "text": "הגביה לאמנקווה את הכדור לשער הראשון וסיים עם שלוש מסירות מפתח."
+    },
+    {
+      "playerId": "a3402742-2e17-4a58-98ad-12efeaf77070",
+      "nameHe": "גיא מזרחי",
+      "text": "זכה בשלושה תיקולים וקטע שתי מסירות של רמת גן."
+    },
+    {
+      "playerId": "af265194-72fe-424f-9476-dcef1229b67b",
+      "nameHe": "איגור זלטאנוביץ׳",
+      "text": "נגח שלוש פעמים ממרכז הרחבה, ובכל פעם הכדור יצא החוצה."
+    },
+    {
+      "playerId": "bff9e1eb-6d91-469b-a6bd-a874bf77ae2d",
+      "nameHe": "אדריאן אוגריסה",
+      "text": "הבעיטה שלו נבלמה, ואת הנגיחה לקראת הסיום עצר רייף."
+    },
+    {
+      "playerId": "d05aa073-c2a2-45cf-8190-257582363642",
+      "nameHe": "איתי רוטמן",
+      "text": "במחצית אחת הרחיק ארבעה כדורים ומסר עשר פעמים לשליש האחרון של המגרש."
+    },
+    {
+      "playerId": "d080d642-e45f-49f1-b067-f671c16d1dd1",
+      "nameHe": "מוחמד אבו רומי",
+      "text": "דייק בכל 12 המסירות שלו עד ההפסקה, אבל לא הגיע לבעיטה."
+    },
+    {
+      "playerId": "d413b0ed-f2ae-48d9-9157-9c41e7d6ea64",
+      "nameHe": "עידן נחמיאס",
+      "text": "ניצח רק באחד משבעת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "d7e43347-aff0-4882-b0ca-5e481b36b49e",
+      "nameHe": "פורסון אמנקווה",
+      "text": "כבש מקרוב כבר בדקה השלישית וגם מסר שתי מסירות מפתח."
+    },
+    {
+      "playerId": "d8b37462-1e8f-45c2-b055-e97421dd14b9",
+      "nameHe": "מרקו וולף",
+      "text": "עצר בעיטה אחת של רמת גן וספג שלושה שערים."
+    },
+    {
+      "playerId": "eec1ed54-aceb-4d9b-88f1-042fc2c082de",
+      "nameHe": "פדרו אמאדור",
+      "text": "הרחיק חמישה כדורים ומסר שתי מסירות מפתח."
+    },
+    {
+      "playerId": "0a0b4c64-0938-4cae-93f3-200334a74eda",
+      "nameHe": "משה סמל",
+      "text": "עלה מהספסל וכבש את השער השלישי בבעיטה היחידה שלו."
+    },
+    {
+      "playerId": "2a145a4b-bbce-4100-a006-1f0e36d40f3e",
+      "nameHe": "דוד אסנקה",
+      "text": "בישל למיאילוביץ׳ את שער השוויון וכבש בעצמו את שער היתרון."
+    },
+    {
+      "playerId": "35732ca0-64d9-4941-8d74-00718f141dd4",
+      "nameHe": "תמיר גלזר",
+      "text": "נכנס בדקות הסיום וניצח במאבק היחיד שלו על הקרקע."
+    },
+    {
+      "playerId": "3841a6d1-5ca5-4ea3-b0a9-62707e48c41e",
+      "nameHe": "סרג׳אן מיאילוביץ׳",
+      "text": "כבש את שער השוויון וקטע שלוש מסירות של באר שבע."
+    },
+    {
+      "playerId": "74646705-dcc6-48d6-bde7-a5bc40b17efb",
+      "nameHe": "נועם שוורץ",
+      "text": "ניצח רק באחד מששת המאבקים שלו על הקרקע."
+    },
+    {
+      "playerId": "77672927-8e93-4a2b-8fb7-c6b11676e606",
+      "nameHe": "לואן קמפוס",
+      "text": "החמיץ בשוויון ובישל לסמל את השער השלישי."
+    },
+    {
+      "playerId": "9432c99f-9c66-40f6-a077-664b42c8b5d0",
+      "nameHe": "ז׳וטה גונסלבס",
+      "text": "הרחיק שבעה כדורים וניצח בשלושה מאבקים באוויר."
+    },
+    {
+      "playerId": "b4388f49-1ad7-4290-a3de-f0983cabe73e",
+      "nameHe": "עידן ברנס",
+      "text": "הרחיק כדור אחד בשמונה דקות על המגרש."
+    },
+    {
+      "playerId": "ba124c3f-d4a0-40db-946a-a5e1edc7b585",
+      "nameHe": "מקסים פלקושצ׳נקו",
+      "text": "חילץ שישה כדורים ומסר שתי מסירות מפתח."
+    },
+    {
+      "playerId": "be67689d-35b8-4a89-b155-d43c3681c088",
+      "nameHe": "עמית רייף",
+      "text": "אחרי שספג בדקה השלישית עצר ארבע בעיטות של באר שבע."
+    },
+    {
+      "playerId": "c514c36d-3657-4c1a-95ff-953917a5efe0",
+      "nameHe": "כריסטופר בוניפייס",
+      "text": "דייק בהגבהה היחידה שלו ומסר מסירת מפתח אחת."
+    },
+    {
+      "playerId": "e137dfb3-4640-4f41-aa0e-71935b035eeb",
+      "nameHe": "פארד איברהים",
+      "text": "סיים עם שמונה הרחקות כדור ושמונה חילוצים."
+    },
+    {
+      "playerId": "edf06754-0ac5-4d99-bef0-8a158f617eb3",
+      "nameHe": "מרסיו סילבה",
+      "text": "קטע שתי מסירות של באר שבע והרחיק שלושה כדורים."
+    },
+    {
+      "playerId": "fcee37cd-c504-450c-8a8b-78f57af32a4f",
+      "nameHe": "דניאל טישלר",
+      "text": "ניצח בשבעה מעשרת המאבקים שלו על הקרקע."
+    }
+  ],
+  "analysisPlan": {
+    "graphics": [
+      {
+        "type": "drawing",
+        "id": "response",
+        "titleHe": "באר שבע הרבתה לבעוט רק בפיגור של שני שערים",
+        "subtitleHe": "ברבע השעה האחרונה ובתוספת הזמן בעטה באר שבע יותר פעמים מאשר בשאר המחצית השנייה.",
+        "placementInsightId": "progression_without_quality",
+        "drawing": {
+          "width": 480,
+          "height": 470,
+          "altHe": "באר שבע לא בעטה ברבע השעה הראשונה אחרי ההפסקה. ברבע השעה האחרונה ובתוספת הזמן היא בעטה יותר מאשר בשאר המחצית השנייה.",
+          "marks": [
+            [
+              "rect",
+              {
+                "x": 0,
+                "y": 0,
+                "width": 480,
+                "height": 470,
+                "fill": "#f4f8f5",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 30,
+                "fontSize": 20,
+                "fill": "#193c34",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "בעיטות אחרי ההפסקה"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 56,
+                "fontSize": 14,
+                "fill": "#52645e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "אורך הפס מציין את סך השערים הצפויים (xG)"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 90,
+                "fontSize": 18,
+                "fill": "#193c34",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "דקות 46 עד 60"
+            ],
+            [
+              "text",
+              {
+                "x": 458,
+                "y": 117,
+                "fontSize": 16,
+                "fill": "#a42c35",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "באר שבע"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 102,
+                "width": 0,
+                "height": 17,
+                "fill": "#a42c35",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 40,
+                "y": 138,
+                "fontSize": 15,
+                "fill": "#193c34",
+                "textAnchor": "end",
+                "direction": "rtl"
+              },
+              "0 בעיטות · 0.00 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 458,
+                "y": 155,
+                "fontSize": 16,
+                "fill": "#195e91",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "רמת גן"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 140,
+                "width": 5,
+                "height": 17,
+                "fill": "#195e91",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 40,
+                "y": 176,
+                "fontSize": 15,
+                "fill": "#193c34",
+                "textAnchor": "end",
+                "direction": "rtl"
+              },
+              "בעיטה אחת · 0.01 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 210,
+                "fontSize": 18,
+                "fill": "#193c34",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "דקות 61 עד 75"
+            ],
+            [
+              "text",
+              {
+                "x": 458,
+                "y": 237,
+                "fontSize": 16,
+                "fill": "#a42c35",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "באר שבע"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 222,
+                "width": 60,
+                "height": 17,
+                "fill": "#a42c35",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 40,
+                "y": 258,
+                "fontSize": 15,
+                "fill": "#193c34",
+                "textAnchor": "end",
+                "direction": "rtl"
+              },
+              "3 בעיטות · 0.12 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 458,
+                "y": 275,
+                "fontSize": 16,
+                "fill": "#195e91",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "רמת גן"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 260,
+                "width": 240,
+                "height": 17,
+                "fill": "#195e91",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 40,
+                "y": 296,
+                "fontSize": 15,
+                "fill": "#193c34",
+                "textAnchor": "end",
+                "direction": "rtl"
+              },
+              "בעיטה אחת · 0.48 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 330,
+                "fontSize": 18,
+                "fill": "#193c34",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "דקה 76 עד הסיום"
+            ],
+            [
+              "text",
+              {
+                "x": 458,
+                "y": 357,
+                "fontSize": 16,
+                "fill": "#a42c35",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "באר שבע"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 342,
+                "width": 260,
+                "height": 17,
+                "fill": "#a42c35",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 40,
+                "y": 378,
+                "fontSize": 15,
+                "fill": "#193c34",
+                "textAnchor": "end",
+                "direction": "rtl"
+              },
+              "7 בעיטות · 0.52 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 458,
+                "y": 395,
+                "fontSize": 16,
+                "fill": "#195e91",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "רמת גן"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 380,
+                "width": 200,
+                "height": 17,
+                "fill": "#195e91",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 40,
+                "y": 416,
+                "fontSize": 15,
+                "fill": "#193c34",
+                "textAnchor": "end",
+                "direction": "rtl"
+              },
+              "2 בעיטות · 0.40 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 452,
+                "fontSize": 15,
+                "fill": "#52645e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "רמת גן כבשה את השער השלישי בדקה ה־74"
+            ]
+          ],
+          "detailsHe": [
+            "כל הפסים באותו קנה מידה. הסכום לכל קבוצה מבוסס על הערך המעוגל של כל בעיטה בשערים צפויים. פרק הזמן האחרון כולל את תוספת הזמן."
+          ],
+          "expandHe": "איך משווים בין פרקי הזמן?"
+        }
+      },
+      {
+        "type": "drawing",
+        "id": "forwards",
+        "titleHe": "קמפוס החמיץ ממצב נוח יותר מכל מצב של זלטאנוביץ׳",
+        "subtitleHe": "אפילו כשמחברים את ערכי השערים הצפויים של שלוש הנגיחות של זלטאנוביץ׳, הסכום נמוך מזה של הבעיטה היחידה של קמפוס.",
+        "placementInsightId": "chance_creation_mechanism",
+        "drawing": {
+          "width": 480,
+          "height": 430,
+          "altHe": "הסיכוי של קמפוס לכבוש בבעיטה היחידה שלו היה גבוה יותר מהסיכוי של זלטאנוביץ׳ לכבוש בכל אחת מהנגיחות שלו.",
+          "marks": [
+            [
+              "rect",
+              {
+                "x": 0,
+                "y": 0,
+                "width": 480,
+                "height": 430,
+                "fill": "#f4f8f5",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 30,
+                "fontSize": 18,
+                "fill": "#193c34",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "הבעיטה של קמפוס מול הנגיחות של זלטאנוביץ׳"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 55,
+                "fontSize": 14,
+                "fill": "#52645e",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "ככל שהפס ארוך יותר, הסיכוי לכבוש גבוה יותר"
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 94,
+                "fontSize": 17,
+                "fill": "#195e91",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "קמפוס · דקה 26"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 106,
+                "width": 260,
+                "height": 19,
+                "fill": "#195e91",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 124,
+                "fontSize": 17,
+                "fill": "#193c34",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "0.40 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 166,
+                "fontSize": 17,
+                "fill": "#a42c35",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "זלטאנוביץ׳ · דקה 32"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 178,
+                "width": 39,
+                "height": 19,
+                "fill": "#a42c35",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 196,
+                "fontSize": 17,
+                "fill": "#193c34",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "0.06 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 238,
+                "fontSize": 17,
+                "fill": "#a42c35",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "זלטאנוביץ׳ · דקה 79"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 250,
+                "width": 32.5,
+                "height": 19,
+                "fill": "#a42c35",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 268,
+                "fontSize": 17,
+                "fill": "#193c34",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "0.05 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 310,
+                "fontSize": 17,
+                "fill": "#a42c35",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "זלטאנוביץ׳ · דקה 85"
+            ],
+            [
+              "rect",
+              {
+                "x": 40,
+                "y": 322,
+                "width": 123.5,
+                "height": 19,
+                "fill": "#a42c35",
+                "rx": 3
+              }
+            ],
+            [
+              "text",
+              {
+                "x": 450,
+                "y": 340,
+                "fontSize": 17,
+                "fill": "#193c34",
+                "textAnchor": "start",
+                "direction": "rtl"
+              },
+              "0.19 xG"
+            ],
+            [
+              "text",
+              {
+                "x": 240,
+                "y": 404,
+                "fontSize": 17,
+                "fill": "#193c34",
+                "textAnchor": "middle",
+                "direction": "rtl"
+              },
+              "שלוש הנגיחות של זלטאנוביץ׳ יחד · 0.30 xG"
+            ]
+          ],
+          "detailsHe": [
+            "ערך ה־xG מבטא את הסיכוי לכבוש מהמצב שאליו הגיע השחקן, עוד לפני הבעיטה. הסכום של זלטאנוביץ׳ מבוסס על הערך המעוגל של כל נגיחה בנפרד."
+          ],
+          "expandHe": "מה מודדים בשערים צפויים?"
+        }
+      }
+    ]
+  },
+  "factCheck": {
+    "status": "passed",
+    "checkedAt": "2026-12-21T10:20:33.070Z",
+    "evidenceCount": 70,
+    "claimCount": 43,
+    "checks": [
+      {
+        "id": "match-ended",
+        "status": "passed"
+      },
+      {
+        "id": "score-vs-events",
+        "status": "passed",
+        "label": "התוצאה תואמת לאירועי השערים",
+        "detail": "1:3 באירועים"
+      },
+      {
+        "id": "score-vs-players",
+        "status": "passed"
+      },
+      {
+        "id": "shots-home",
+        "status": "passed"
+      },
+      {
+        "id": "shots-away",
+        "status": "passed"
+      },
+      {
+        "id": "target-home",
+        "status": "passed"
+      },
+      {
+        "id": "target-away",
+        "status": "passed"
+      },
+      {
+        "id": "xg-home",
+        "status": "passed"
+      },
+      {
+        "id": "xg-away",
+        "status": "passed"
+      },
+      {
+        "id": "player-goal-events",
+        "status": "passed"
+      },
+      {
+        "id": "flow-shot-total",
+        "status": "passed"
+      },
+      {
+        "id": "timeline-goals",
+        "status": "passed"
+      },
+      {
+        "id": "heatmap-coverage",
+        "status": "passed"
+      },
+      {
+        "id": "history-order",
+        "status": "passed"
+      },
+      {
+        "id": "historical-player-volume",
+        "status": "passed"
+      },
+      {
+        "id": "hebrew-copy-lint",
+        "status": "passed"
+      },
+      {
+        "id": "role-separated-language-review",
+        "status": "passed"
+      },
+      {
+        "id": "editorial-review",
+        "status": "passed",
+        "label": "הנוסח עבר בקרת עברית, בהירות ורצף",
+        "detail": "הנוסח נבדק בעברית, בעובדות וברצף הסיפור."
+      },
+      {
+        "id": "quality-review",
+        "status": "passed"
+      },
+      {
+        "id": "analysis-plan",
+        "status": "passed",
+        "label": "האנליסט בחר תזה, תובנות והשמטות תקינות",
+        "detail": "3 תובנות ו-5 קטגוריות שהושמטו"
+      },
+      {
+        "id": "plan-followed",
+        "status": "passed"
+      },
+      {
+        "id": "game-state-story",
+        "status": "passed",
+        "label": "מצב המשחק מקבל משקל לפני המספרים המצטברים",
+        "detail": "לא זוהה עיוות מהותי בסכומי הבעיטות"
+      },
+      {
+        "id": "explanatory-depth",
+        "status": "passed"
+      },
+      {
+        "id": "historical-audit",
+        "status": "passed"
+      },
+      {
+        "id": "number-discipline",
+        "status": "passed",
+        "label": "המספרים תומכים בסיפור ואינם מחליפים אותו",
+        "detail": "מספרים בפסקאות: 2, 0, 1, 4, 0, 1, 0"
+      },
+      {
+        "id": "takeaways-summarize",
+        "status": "passed"
+      },
+      {
+        "id": "summary-player-grounding",
+        "status": "passed"
+      },
+      {
+        "id": "summary-tactical-grounding",
+        "status": "passed"
+      },
+      {
+        "id": "quality-label-definition",
+        "status": "passed"
+      },
+      {
+        "id": "graphic-plan",
+        "status": "passed",
+        "label": "הגרפיקות נבחרו עבור תובנות ושחקנים קיימים",
+        "detail": "2 גרפיקות מתוכננות"
+      },
+      {
+        "id": "structured-evidence-context",
+        "status": "passed"
+      },
+      {
+        "id": "article-tags",
+        "status": "passed"
+      },
+      {
+        "id": "evidence-links",
+        "status": "passed"
+      },
+      {
+        "id": "numeric-claims",
+        "status": "passed",
+        "label": "כל המספרים בטקסט נתמכים",
+        "detail": "לא נמצאו מספרים לא מבוססים"
+      },
+      {
+        "id": "match-player-recaps",
+        "status": "passed"
+      },
+      {
+        "id": "story-contract",
+        "status": "passed"
+      }
+    ]
+  },
+  "readerHash": "ed1606662e445adcd267934cbc2b6dfaf863923488747770ffef3d317047dab0"
+}
